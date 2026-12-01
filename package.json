@@ -67,7 +67,7 @@
     "replaceinfiles": "^1.1.4",
     "rimraf": "^6.1.4",
     "stylus": "^0.64.0",
-    "wrangler": "^4.166.0"
+    "wrangler": "^4.169.0"
   },
   "overrides": {
     "pug-cli": {
