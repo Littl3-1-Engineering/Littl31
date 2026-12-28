@@ -215,9 +215,9 @@
     "product": [
       "Backend"
     ],
-    "status": "In Progress",
+    "status": "Planned",
     "date": "2026-08-22",
-    "description": "Build one Kit end-to-end and time assembly before publishing the $400 Founding-100 price. Validates the current ~$235 CAD parts-cost estimate (N100 mini PC, NVMe SSD, PSU, enclosure, cooling, cabling, packaging) plus assembly labor, shipping, fees, and a support/DOA reserve against a real build, not just parts pricing.",
+    "description": "Build one Kit end to end and time the assembly before publishing the $400 Founding-100 price. The runbook is written and checks the ~$235 CAD parts estimate against real receipts. No unit has been built or measured yet.",
     "source": "https://app.notion.com/p/3c6d732b1d3481eba78bf03f263018f2"
   },
   {
@@ -230,7 +230,7 @@
     ],
     "status": "In Progress",
     "date": "2026-09-09",
-    "description": "Top GTM priority: give the Kit and Uplink pricing tiers a real visitor-to-customer path -- every rendered CTA is still a mailto: waitlist link. Backend checkout wiring staged 2026-09-09: create-checkout-session now sells only catalogued products (kit-founding, kit-steady, uplink-annual, uplink-monthly) through a server-side product-key -> STRIPE_PRICE_* map in functions/_shared/catalog.js, never a caller-supplied price ID, so test-to-live is an env-var change. Each of those four tiers in content.yml carries a dormant checkout block that no template reads yet. Still gated, nothing charges a card: no Stripe Prices or secrets set, no checkout frontend, no subscriber storage (webhook.js cases remain stubs pending the Uplink relay identity store). Remaining: create the Stripe Prices (multi-currency), set the Pages secrets, build the checkout frontend + success/cancel states, wire the webhook to subscriber storage, update pricing copy + privacy policy section 2.",
+    "description": "Top GTM priority: give the Kit and Uplink pricing tiers a real visitor-to-customer path -- every rendered CTA is still a mailto: waitlist link. Backend checkout wiring staged 2026-09-09: create-checkout-session now sells only catalogued products (kit-founding, kit-steady, uplink-annual, uplink-monthly) through a server-side product-key -> STRIPE_PRICE_* map in functions/_shared/catalog.js, never a caller-supplied price ID, so test-to-live is an env-var change. Each of those four tiers in content.yml carries a dormant checkout block that no template reads yet. Still gated, nothing charges a card: the Stripe API and webhook keys are set but no Prices, no checkout frontend, no subscriber storage (webhook.js cases remain stubs pending the Uplink relay identity store). Remaining: create the Stripe Prices (multi-currency), set the price IDs, build the checkout frontend + success/cancel states, wire the webhook to subscriber storage, update pricing copy + privacy policy section 2.",
     "source": "https://github.com/Littl3-1-Engineering/littl31/commit/cc14e72"
   },
   {
@@ -268,7 +268,7 @@
     ],
     "status": "Backburner",
     "date": null,
-    "description": "Personality panel currently shows call-count usage only; per-token usage metadata from the LLM client isn't surfaced yet. Minor — a future-enhancement aside, not a scoped plan.",
+    "description": "Personality panel currently shows call-count usage only; per-token usage metadata from the LLM client isn't surfaced yet. Minor \u2014 a future-enhancement aside, not a scoped plan.",
     "source": "https://github.com/Littl3-1-Engineering/alfr3d/blob/Neural-Blueprint/todo/personality.md"
   },
   {
@@ -298,18 +298,6 @@
     "source": "https://github.com/Littl3-1-Engineering/alfr3d/blob/Neural-Blueprint/todo/todo_music_spotify.md"
   },
   {
-    "id": "littl31-roadmap",
-    "milestone": "littl31.com roadmap",
-    "phase": "Future",
-    "product": [
-      "littl31.com"
-    ],
-    "status": "Backburner",
-    "date": null,
-    "description": "Its own todo/ folder was checked directly and contains only a completed bugfix note (mobile scramble jitter fix); no forward-looking roadmap items exist for the site itself.",
-    "source": "https://www.littl31.com"
-  },
-  {
     "id": "multi-source-audio",
     "milestone": "Multi-source audio (beyond Spotify)",
     "phase": "Future",
@@ -318,7 +306,7 @@
     ],
     "status": "Backburner",
     "date": null,
-    "description": "Abstract audio-source interface so playback isn't Spotify-only — local library, Tidal, YouTube Music, radio — plus a loose future-ideas list (NLU voice control, Last.fm scrobbling, multi-room sync).",
+    "description": "Abstract audio-source interface so playback isn't Spotify-only \u2014 local library, Tidal, YouTube Music, radio \u2014 plus a loose future-ideas list (NLU voice control, Last.fm scrobbling, multi-room sync).",
     "source": "https://github.com/Littl3-1-Engineering/alfr3d/blob/Neural-Blueprint/todo/todo_music.md"
   },
   {
@@ -366,21 +354,8 @@
     ],
     "status": "Backburner",
     "date": null,
-    "description": "Physical enclosure for the ALFR3D device + peripherals (mic/speaker/camera/sensors), matching the dark tactical/glassmorphic visual identity. Not currently scheduled — blocked on the hardware phase starting and a finalized bill of materials.",
+    "description": "Physical enclosure for the ALFR3D device + peripherals (mic/speaker/camera/sensors), matching the dark tactical/glassmorphic visual identity. Not currently scheduled \u2014 blocked on the hardware phase starting and a finalized bill of materials.",
     "source": "https://github.com/Littl3-1-Engineering/alfr3d/blob/main/todo/todo_hardware_enclosure.md"
-  },
-  {
-    "id": "kit-uplink-commerce-plan",
-    "milestone": "Kit ordering / Uplink signup commerce plan",
-    "phase": "Future",
-    "product": [
-      "littl31.com",
-      "Uplink"
-    ],
-    "status": "In Progress",
-    "date": null,
-    "description": "Phased plan to give the Kit and Uplink pricing sections a real path from visitor to paying customer — site currently has zero CTA/checkout links on either tier. Phase A: free waitlist/interest-capture forms. Phase B (gated on Kit waitlist signal): Stripe Checkout for the one-time Kit purchase. Phase C (gated on the Uplink relay being built): Stripe Checkout + Customer Portal + magic-link login alongside the relay's own subscriber identity. Planning only, not started.",
-    "source": "https://github.com/Littl3-1-Engineering/Littl31/blob/main/todo/todo_cloud_kit_commerce.md"
   },
   {
     "id": "explore-launcher-context-source",
@@ -411,25 +386,25 @@
   },
   {
     "id": "ble-presence-dead",
-    "milestone": "BLE presence sensing -- explored and set aside",
+    "milestone": "Room-level presence over Bluetooth",
     "phase": "Future",
     "product": [
       "Backend"
     ],
-    "status": "Backburner",
+    "status": "Cancelled",
     "date": "2026-09-16",
     "description": "The household's hardware can scan for BLE devices just fine, but real scans found no personal device (phone, watch) with a stable enough identity to track -- modern phones deliberately rotate their Bluetooth address. Only fixed smart-home gear (TVs, a smart light) stayed identifiable, which isn't useful as a presence signal. Re-checked again a few weeks later, just in case -- same result, same devices, same verdict. Set aside unless a wearable with a genuinely stable address enters the household.",
     "source": "https://github.com/Littl3-1-Engineering/alfr3d/blob/main/todo/sa/todo_ble_presence_sensing.md"
   },
   {
     "id": "transition-learning-stopped",
-    "milestone": "\"What usually happens next\" pattern learning",
+    "milestone": "Learning that one event leads to another",
     "phase": "Future",
     "product": [
       "Backend"
     ],
-    "status": "Backburner",
-    "date": "2026-08-30",
+    "status": "Cancelled",
+    "date": "2026-10-31",
     "description": "A planned next step for the household event log -- noticing that one event usually follows another, and gently flagging it when it doesn't. Re-checked on real data on 2026-10-31 after about two months and 15,000 structured events: still stopped. The pairs that stand out are one entity's own lifecycle, like a track starting then stopping, and the sequences a household cares about (arriving then lights or music, a routine then a device) have no signal or no producer yet. Any window or threshold picked now would be invented. Update 2026-12-27: a narrower form of prediction (when a switch will next change) has restarted. Learning event-to-event sequences is still stopped.",
     "source": "https://github.com/Littl3-1-Engineering/alfr3d/blob/main/todo/sa/todo_transition_learning.md"
   },
@@ -501,9 +476,9 @@
     "product": [
       "Backend"
     ],
-    "status": "In Progress",
+    "status": "Shipped",
     "date": "2026-10-12",
-    "description": "After a weekday spent out when nobody was expected to be, Alfr3d couldn't tell it was unusual. Situational awareness now sits on a learning foundation: two years of household history is cleaned and shaped into data Alfr3d learns from, producing learned routines for who is home when, room climate, activity and the household's typical day, each with a confidence score. Drift detection notices when a routine genuinely changes. One shared engine combines those signals into judgments like 'someone is away unusually', 'a day off nobody planned' and 'an unusual day for the household', checks the calendar (a booked event explains an absence) and, as of November, the Deck's network type as a second independent witness. Checking the new judgments against the old rules turned up real flaws, so they were reworked. Every card (climate, attention focus, wind-down, rhythm breaks, the household's unusual day and departure anomaly) now runs on the learned models, and each person has their own learned presence bridge; only the unused baseline table is left to drop. Next: calibrate the combined judgments against real firings, score more signals live, capture card impressions so Alfr3d can learn what is worth showing, and add a third independent witness for people without a Deck.",
+    "description": "After a weekday spent out when nobody was expected to be, Alfr3d couldn't tell it was unusual. Situational awareness now sits on a learning foundation: two years of household history is cleaned and shaped into data Alfr3d learns from, producing learned routines for who is home when, room climate, activity and the household's typical day, each with a confidence score. Drift detection notices when a routine genuinely changes. One shared engine combines those signals into judgments like 'someone is away unusually', 'a day off nobody planned' and 'an unusual day for the household', checks the calendar (a booked event explains an absence) and, as of November, the Deck's network type as a second independent witness. Checking the new judgments against the old rules turned up real flaws, so they were reworked. Seven cards now run on the learned models, each person has their own learned presence bridge, and the old baseline table is gone.",
     "source": "https://github.com/Littl3-1-Engineering/alfr3d/blob/main/todo/sa/SA_ROADMAP.md"
   },
   {
@@ -686,14 +661,14 @@
   {
     "id": "camera-credentials-encrypted",
     "milestone": "Camera passwords encrypted at rest",
-    "phase": "Future",
+    "phase": "Present",
     "product": [
       "Backend"
     ],
-    "status": "Backburner",
-    "date": "2026-10-21",
-    "description": "Camera stream addresses include the camera account's login. They will move into Alfr3d's encrypted secrets store like every other integration credential, decrypted only when a stream starts, with existing cameras migrated in place. Not started.",
-    "source": "https://github.com/Littl3-1-Engineering/alfr3d/tree/main/todo"
+    "status": "Shipped",
+    "date": "2026-11-27",
+    "description": "Camera stream addresses include the camera account's login. They are now encrypted like every other integration credential, and decrypted only when a stream starts.",
+    "source": "https://github.com/Littl3-1-Engineering/alfr3d/pull/495"
   },
   {
     "id": "alfr3d-scrip-symbol",
@@ -814,9 +789,9 @@
       "Backend",
       "Deck"
     ],
-    "status": "In Progress",
+    "status": "Shipped",
     "date": "2026-11-14",
-    "description": "Each card now has three ways to answer it. A checkmark means got it, an × means seen and no comment, and a thumbs-down means not useful, with an optional reason such as wrong time or already knew. Only 'not useful' counts against a card; the other two just clear it for a while. Nothing is learned from these yet: that waits for enough answers to mean something.",
+    "description": "Each card now has three ways to answer it. A checkmark means got it, an \u00d7 means seen and no comment, and a thumbs-down means not useful, with an optional reason such as wrong time or already knew. Only 'not useful' counts against a card; the other two just clear it for a while. Nothing is learned from these yet: that waits for enough answers to mean something.",
     "source": "https://github.com/Littl3-1-Engineering/alfr3d/pull/396"
   },
   {
@@ -874,7 +849,7 @@
     "product": [
       "Backend"
     ],
-    "status": "In Progress",
+    "status": "Shipped",
     "date": "2026-11-18",
     "description": "Before Alfr3d is allowed to learn from anything new, there has to be a trustworthy way to ask whether a change helped. Two checks now exist. One replays the past, day by day, asking each learner what it would have said knowing only what came before, and counts how often each notice would have fired. The other compares those replays with what the running house actually said. The first measurements changed nothing: notices fire about as rarely as intended, and there have been too few booked events or phone signals lining up with an unusual absence to say whether the discounts for them are right. (An earlier version of this card said calendar history was not kept; it is, from 2026-10-09, and the check now uses it.) The checks now also cover the number-tracking learners (temperature, humidity, phone activity), the message and event rates, and the phone's own network signal. Where they disagree with the running house, that is written down and not smoothed over: one family of number-tracking notices looks to be judged against the wrong kind of average, which needs a direct look before anything is changed.",
     "source": "https://github.com/Littl3-1-Engineering/alfr3d/pull/423"
@@ -910,9 +885,9 @@
     "product": [
       "Backend"
     ],
-    "status": "In Progress",
+    "status": "Shipped",
     "date": "2026-11-19",
-    "description": "Every night Alfr3d now asks whether anything it senses lines up with guests being home, the house being empty, or people being away. It tries a small fixed set of ideas and writes down either what it found or exactly why it cannot say yet. Tonight is the first night with real data; so far the honest answer is \"not enough evidence\". A read-only owner view (the data side only for now) lists the findings and how many recent nights each held. Nothing acts on a finding and no notice is created from one.",
+    "description": "Every night Alfr3d now asks whether anything it senses lines up with guests being home, the house being empty, or people being away. It tries a small fixed set of ideas and writes down either what it found or exactly why it cannot say yet. At launch the honest answer was \"not enough evidence\". A read-only owner view (the data side only for now) lists the findings and how many recent nights each held. Nothing acts on a finding and no notice is created from one.",
     "source": "https://github.com/Littl3-1-Engineering/alfr3d/pull/449"
   },
   {
@@ -934,7 +909,7 @@
     "product": [
       "Backend"
     ],
-    "status": "In Progress",
+    "status": "Shipped",
     "date": "2026-11-19",
     "description": "Before Alfr3d is ever allowed to act on its own, it needs a way to learn how its suggestions end. Every card and future suggestion can now end in one of four outcomes: acted on, ignored, undone or rejected. A first, deliberately small predictor (is this lamp usually on at this hour?) was tried on the real house. The honest results: feedback so far is thin, with twenty explicit reactions ever, and only one of six switches showed a pattern, which may simply be an existing schedule. Nothing acts, and nothing in this step can.",
     "source": "https://github.com/Littl3-1-Engineering/alfr3d/pull/454"
@@ -946,7 +921,7 @@
     "product": [
       "Backend"
     ],
-    "status": "In Progress",
+    "status": "Shipped",
     "date": "2026-11-19",
     "description": "The rules are written down and tested before anything can act. Everything starts at \"predict only\". Only the owner can move an action up, one step at a time and shown the evidence. An undo or a \"not useful\" moves it back down immediately. A kill switch returns everything to the start, and guests can never grant or trigger anything. There is no list of forbidden actions, only the rule that every proposal must show what being wrong would cost and whether it can be undone. The tables that will hold this now exist, empty. The part that would actually act is specified, not built.",
     "source": "https://github.com/Littl3-1-Engineering/alfr3d/pull/455"
@@ -970,7 +945,7 @@
     "product": [
       "Backend"
     ],
-    "status": "In Progress",
+    "status": "Shipped",
     "date": "2026-11-20",
     "description": "The owner can now ask Alfr3d what it believes about the household, with how sure it is and the evidence behind each belief. Only the owner can see it, and it never makes up a single confidence score it has not measured. There is no page for it yet and no way to correct a belief; those are next.",
     "source": "https://github.com/Littl3-1-Engineering/alfr3d/pull/462"
@@ -994,9 +969,9 @@
     "product": [
       "Deck"
     ],
-    "status": "In Progress",
+    "status": "Shipped",
     "date": "2026-11-20",
-    "description": "When a card is swiped away in the Deck's brief, Alfr3d now records which appearance of the card it was, so it can later tell a card that is never wanted from one that was just badly timed. Merged; still to be checked on a real phone and released.",
+    "description": "When a card is swiped away in the Deck's brief, Alfr3d now records which appearance of the card it was, so it can later tell a card that is never wanted from one that was just badly timed. Released in Deck 1.2.5.",
     "source": null
   },
   {
@@ -1018,9 +993,9 @@
     "product": [
       "Deck"
     ],
-    "status": "In Progress",
+    "status": "Shipped",
     "date": "2026-11-27",
-    "description": "Each routine in the Deck now has an edit button for its name, time, repeat and on/off switch. Routines Alfr3d depends on by name, such as sunrise and sunset, are protected from being renamed, and their times follow the sun instead of being set by hand. Editing what a routine triggers on and does is still to come. Checked on a real phone; not yet released.",
+    "description": "Each routine in the Deck now has an edit button for its name, time, repeat and on/off switch. Routines Alfr3d depends on by name, such as sunrise and sunset, are protected from being renamed, and their times follow the sun instead of being set by hand. Editing what a routine triggers on and does is still to come. Released in Deck 1.2.5.",
     "source": null
   },
   {
@@ -1064,12 +1039,11 @@
     "milestone": "Suggestion cards you accept with a tap",
     "phase": "Present",
     "product": [
-      "Backend",
-      "Deck"
+      "Backend"
     ],
     "status": "In Progress",
     "date": "2026-12-27",
-    "description": "When Alfr3d is more than 80% confident about a habit, it can offer to do it. Nothing moves until you tap accept, and your answers raise or lower its confidence. Built and merged; no real answers yet.",
+    "description": "When Alfr3d is more than 80% confident about a habit, it can offer to do it. Nothing moves until you tap accept, and your answers raise or lower its confidence. Built and merged with an accept button on the web dashboard; the Deck has no accept button yet, and there are no real answers.",
     "source": "https://github.com/Littl3-1-Engineering/alfr3d/pull/550"
   },
   {
@@ -1107,5 +1081,129 @@
     "date": "2026-12-27",
     "description": "The honesty page now covers suggestion cards and what still is not built, and withdraws a claim that learned data can be reset. The privacy policy now lists the outside services the backend calls and what Deck reports to your own server.",
     "source": null
+  },
+  {
+    "id": "all-files-access-rejected",
+    "milestone": "Access to every file on your phone",
+    "phase": "Future",
+    "product": [
+      "Deck"
+    ],
+    "status": "Cancelled",
+    "date": "2026-10-17",
+    "description": "Google rejected the all-files permission for the Play release and we agreed. The File Explorer now sees only the folders you choose.",
+    "source": "https://www.littl31.com/honesty"
+  },
+  {
+    "id": "deck-terminal-removed",
+    "milestone": "Built-in terminal in Alfr3d Deck",
+    "phase": "Future",
+    "product": [
+      "Deck"
+    ],
+    "status": "Cancelled",
+    "date": "2026-10-20",
+    "description": "The terminal was removed from the launcher in Deck 1.1.0.",
+    "source": null
+  },
+  {
+    "id": "standalone-relay-cancelled",
+    "milestone": "Separate relay-only and Cloud+ subscription tiers",
+    "phase": "Future",
+    "product": [
+      "Uplink"
+    ],
+    "status": "Cancelled",
+    "date": "2026-08-25",
+    "description": "Dropped before launch. There is one subscription, Alfr3d Uplink, and the relay is part of it.",
+    "source": null
+  },
+  {
+    "id": "onboarding-email-otp-rejected",
+    "milestone": "Emailed codes during first-run setup",
+    "phase": "Future",
+    "product": [
+      "Backend"
+    ],
+    "status": "Cancelled",
+    "date": "2026-08-26",
+    "description": "Claiming a unit already requires being on its network, so an emailed code added no security.",
+    "source": null
+  },
+  {
+    "id": "acted-on-inference-stopped",
+    "milestone": "Guessing whether you acted on a card",
+    "phase": "Future",
+    "product": [
+      "Backend"
+    ],
+    "status": "Cancelled",
+    "date": "2026-11-14",
+    "description": "Eight weeks of history held almost nothing linking a card to a later action, so no link was invented. You can answer a card directly instead.",
+    "source": "https://www.littl31.com/honesty"
+  },
+  {
+    "id": "earned-interruption",
+    "milestone": "Learning when to speak up",
+    "phase": "Future",
+    "product": [
+      "Backend",
+      "Deck"
+    ],
+    "status": "Planned",
+    "date": "2026-11-14",
+    "description": "Use your answers to decide which cards are worth showing at which time of day. The design is written; it waits for 300 card views and 30 explicit answers.",
+    "source": "https://github.com/Littl3-1-Engineering/alfr3d/blob/main/todo/sa/todo_earned_interruption.md"
+  },
+  {
+    "id": "teach-me-page",
+    "milestone": "Teach me: see and correct what Alfr3d believes",
+    "phase": "Future",
+    "product": [
+      "Backend",
+      "Deck"
+    ],
+    "status": "Planned",
+    "date": "2026-11-14",
+    "description": "A screen showing each belief with its confidence and evidence, with a way to correct or reset it. The read-only API exists; the screen and the controls do not.",
+    "source": null
+  },
+  {
+    "id": "day-shape-briefing",
+    "milestone": "Day-shape briefing",
+    "phase": "Future",
+    "product": [
+      "Backend",
+      "Deck"
+    ],
+    "status": "Planned",
+    "date": "2026-11-14",
+    "description": "One morning card combining the calendar, weather, leave-by time and the household's usual rhythm. Not started.",
+    "source": null
+  },
+  {
+    "id": "email-commitment-tracker",
+    "milestone": "Email as a commitment tracker",
+    "phase": "Future",
+    "product": [
+      "Backend"
+    ],
+    "status": "Planned",
+    "date": "2026-11-14",
+    "description": "Surface which threads need a reply, processed on your own hardware. The spec is written and waits on retention and privacy decisions.",
+    "source": "https://github.com/Littl3-1-Engineering/alfr3d/blob/main/todo/sa/todo_email_commitment_tracker.md"
+  },
+  {
+    "id": "gated-executor",
+    "milestone": "Acting without a tap, with undo and a kill switch",
+    "phase": "Future",
+    "product": [
+      "Backend",
+      "Deck"
+    ],
+    "status": "Planned",
+    "date": "2026-11-18",
+    "description": "Actions you have explicitly granted, run through one audited path with undo. Specified, not built.",
+    "source": "https://github.com/Littl3-1-Engineering/alfr3d/blob/main/todo/sa/todo_l3_executor_spec.md"
   }
 ]

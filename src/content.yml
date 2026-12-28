@@ -487,6 +487,12 @@ honesty:
         - "Why it's gone — Google reviewed that permission for the Play Store release in October 2026 and rejected it. A file manager isn't a launcher's core purpose, and we agreed. Blanket access to everything on a phone is a lot to ask for a side feature. We removed the permission and rebuilt the explorer on Android's own folder picker. It now sees only the folders you choose, and you can remove a folder again at any time."
         - "The cost is real: the explorer is less capable than a full file manager and can't wander the whole device. We took the smaller permission and the weaker feature."
         - "Re-entry: not planned. If we ever want a full file manager, it should be a separate app with its own review, not a permission on your home screen."
+    - id: kit-uplink
+      eyebrow: NOT BUILT YET · KIT AND UPLINK
+      title: The things we are taking a waitlist for
+      lines:
+        - "The plan: a ready-made Alfr3d Kit, and an Uplink subscription for remote access and push notifications."
+        - "Where it stands: the Uplink relay has no code yet, and no Kit unit has been built or timed. The sign-up buttons are waitlist emails, and nothing on this site charges a card."
     - id: principles
       eyebrow: STANDING RULES
       title: What governs everything that does ship

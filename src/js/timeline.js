@@ -61,7 +61,7 @@ if (root) {
       accent: 'amber',
       grouped: true,
       rollup: true,
-      match: (e) => e.phase === 'Present' && e.status !== 'In Progress',
+      match: (e) => e.phase === 'Present' && e.status === 'Shipped',
       sort: sortByDate('desc')
     },
     upcoming: {
@@ -75,6 +75,12 @@ if (root) {
       grouped: false,
       match: (e) => e.phase === 'Future' && (e.status === 'Backburner' || e.status === 'Planned'),
       sort: sortByDate('asc')
+    },
+    cancelled: {
+      accent: 'gray',
+      grouped: false,
+      match: (e) => e.status === 'Cancelled',
+      sort: sortByDate('desc')
     }
   }
 

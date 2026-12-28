@@ -20,6 +20,10 @@ unchanged. `.dev.vars.example` + `AGENTS.md` document the flip-live steps. Still
 `STRIPE_PRICE_*` vars set, no Stripe secrets, no frontend, no subscriber storage — Uplink/Relay
 aren't built (Phase C gate unchanged).
 
+**2026-12-27 check:** `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET` are now set on the Pages
+project (the "aren't set" notes above are historical). No `STRIPE_PRICE_*` is configured: all four
+products return 503. No frontend, no subscriber storage.
+
 ## Goal
 Give the ALFR3D Kit and ALFR3D Cloud pricing sections on this site a real path from "interested
 visitor" to "paying customer," phased so early steps cost nothing and commit to nothing, and later
