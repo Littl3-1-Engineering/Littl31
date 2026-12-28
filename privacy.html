@@ -26,7 +26,7 @@
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
     <link rel="stylesheet" href="css/style.19fe8d6a.css">
     <link rel="icon" type="image/png" href="assets/images/favicon.ico">
-    <script src="js/main.46855c3c.js" defer></script>
+    <script src="js/main.dccf4fdb.js" defer></script>
   </head>
   <body class="text-white grid-bg">
     <nav class="nav-glass fixed top-0 left-0 right-0 z-50">
@@ -55,7 +55,7 @@
               <h1 class="font-display font-bold text-right accent-text-gray text-4xl md:text-6xl" data-scramble-intro data-scroll data-scroll-repeat data-scroll-speed="3" data-scroll-position="top" data-scroll-direction="horizontal">Your data stays where you put it.</h1>
               <div class="w-full mt-12 flex justify-end">
                 <div class="max-w-xl space-y-6" data-scroll>
-                  <p class="opacity-0 transition-opacity delay-100 duration-700 text-gray-300 leading-relaxed" data-scroll data-scroll-repeat data-scroll-class="opacity-100">Last updated: November 24, 2026.</p>
+                  <p class="opacity-0 transition-opacity delay-100 duration-700 text-gray-300 leading-relaxed" data-scroll data-scroll-repeat data-scroll-class="opacity-100">Last updated: December 27, 2026.</p>
                   <p class="opacity-0 transition-opacity delay-100 duration-700 text-gray-300 leading-relaxed" data-scroll data-scroll-repeat data-scroll-class="opacity-100">This policy covers everything Littl3.1 Engineering operates — this website (littl31.com), ALFR3D Core, Alfr3d Deck, and the ALFR3D Kit, Relay, and Alfr3d Uplink services once they launch.</p>
                   <p class="opacity-0 transition-opacity delay-100 duration-700 text-gray-300 leading-relaxed" data-scroll data-scroll-repeat data-scroll-class="opacity-100">The short version: we don't run ads, we don't sell data, and most of what ALFR3D does happens entirely on hardware you own. Where that's not true — Google Play billing, a future hosted relay — we say so plainly below.</p>
                 </div>
@@ -75,7 +75,7 @@
                 <h2 class="font-display font-bold accent-text-gray text-4xl md:text-6xl">No ads, ever</h2>
                 <hr class="my-4 accent-border-gray border-t-2 opacity-40">
                 <div class="w-full mt-10 flex justify-start">
-                  <div class="max-w-md space-y-6">
+                  <div class="w-full space-y-6">
                     <p class="opacity-0 transition-opacity delay-100 duration-700 text-gray-300 leading-relaxed" data-scroll data-scroll-repeat data-scroll-class="opacity-100">Littl3.1 Engineering does not run advertising, ad networks, or ad-tech tracking on littl31.com, ALFR3D Core, or Alfr3d Deck, and never will. This isn't a pricing decision we might revisit — it's policy. We make money by selling hardware (the ALFR3D Kit) and optional subscriptions (Relay, Alfr3d Uplink), never by selling attention or data.</p>
                   </div>
                 </div>
@@ -93,7 +93,7 @@
                 <h2 class="font-display font-bold accent-text-gray text-4xl md:text-6xl">littl31.com — this website</h2>
                 <hr class="my-4 accent-border-gray border-t-2 opacity-40">
                 <div class="w-full mt-10 flex justify-start">
-                  <div class="max-w-md space-y-6">
+                  <div class="w-full space-y-6">
                     <p class="opacity-0 transition-opacity delay-100 duration-700 text-gray-300 leading-relaxed" data-scroll data-scroll-repeat data-scroll-class="opacity-100">This site doesn't have accounts, forms, or a database behind it. It's a static site with no analytics, no tracking pixels, and no cookies of any kind — we don't know who you are or that you visited.</p>
                     <p class="opacity-0 transition-opacity delay-100 duration-700 text-gray-300 leading-relaxed" data-scroll data-scroll-repeat data-scroll-class="opacity-100">Every &quot;waitlist&quot; or &quot;notify me&quot; link on the ALFR3D product page opens your own email client via a mailto: link. Nothing is submitted to a server on this site — whatever you send is a normal email to athos@littl31.com, and you're in control of what it contains.</p>
                     <p class="opacity-0 transition-opacity delay-100 duration-700 text-gray-300 leading-relaxed" data-scroll data-scroll-repeat data-scroll-class="opacity-100">Our hosting providers — GitHub Pages for the site itself, and Cloudflare for the small payments backend described below — generate standard web server logs (IP address, browser type, request timestamps) as a normal part of serving any website. We don't access or use these logs ourselves; see GitHub's and Cloudflare's own privacy policies for how they handle them.</p>
@@ -114,10 +114,13 @@
                 <h2 class="font-display font-bold accent-text-gray text-4xl md:text-6xl">ALFR3D Core — the self-hosted backend</h2>
                 <hr class="my-4 accent-border-gray border-t-2 opacity-40">
                 <div class="w-full mt-10 flex justify-start">
-                  <div class="max-w-md space-y-6">
+                  <div class="w-full space-y-6">
                     <p class="opacity-0 transition-opacity delay-100 duration-700 text-gray-300 leading-relaxed" data-scroll data-scroll-repeat data-scroll-class="opacity-100">ALFR3D Core is software you download and run on your own hardware — a Raspberry Pi, a home server, whatever you choose. There is no Littl3.1-operated server in this picture — your residents, devices, routines, camera streams, and situational-awareness history live in a database that you host, on a network you control. We never see it, store it, or have access to it.</p>
                     <p class="opacity-0 transition-opacity delay-100 duration-700 text-gray-300 leading-relaxed" data-scroll data-scroll-repeat data-scroll-class="opacity-100">Logging into your own ALFR3D instance uses a password you set, hashed and never stored in plain text; sessions use short-lived access tokens and revocable refresh tokens, all issued by your own instance. Credentials for anything you connect — Home Assistant, SmartThings, an ESPHome device, Spotify, an LLM API key — are encrypted at rest in your own database, not sent to us.</p>
-                    <p class="opacity-0 transition-opacity delay-100 duration-700 text-gray-300 leading-relaxed" data-scroll data-scroll-repeat data-scroll-class="opacity-100">Integrations you configure yourself fall into two categories. Local integrations (Home Assistant, SmartThings, ESPHome devices) talk to your own instance over your own network and never touch the internet. A small number of optional integrations (Spotify, an LLM provider like Anthropic) do go out to the internet — but directly from your own ALFR3D instance to that provider, using credentials only you hold. Littl3.1's servers are never in that path.</p>
+                    <p class="opacity-0 transition-opacity delay-100 duration-700 text-gray-300 leading-relaxed" data-scroll data-scroll-repeat data-scroll-class="opacity-100">Home Assistant and ESPHome devices are reached over your own network. Other features do go out to the internet, directly from your own instance or your own browser to the provider. Littl3.1's servers are never in that path.</p>
+                    <p class="opacity-0 transition-opacity delay-100 duration-700 text-gray-300 leading-relaxed" data-scroll data-scroll-repeat data-scroll-class="opacity-100">Services you connect yourself: SmartThings and Spotify (commands and device or playback data); Google Calendar and Gmail (your events, and the sender and subject of mail — ALFR3D does not read message bodies); OpenWeatherMap (your location, for the forecast); db-ip or ipstack (your public IP address, to estimate where you are); and Anthropic, if you add an API key (the text of announcements to be reworded, which can include names).</p>
+                    <p class="opacity-0 transition-opacity delay-100 duration-700 text-gray-300 leading-relaxed" data-scroll data-scroll-repeat data-scroll-class="opacity-100">Lookups that happen without an account: your public IP address is read from ifconfig.me or whatismyipaddress.com; the location written on a calendar event is sent to OpenStreetMap's Nominatim to work out a leave-by time (the route itself is calculated on your hardware); the dashboard loads map tiles from Esri, fonts from Google and avatar images from Gravatar (using a hash of the email address); and it asks GitHub whether a newer release exists.</p>
+                    <p class="opacity-0 transition-opacity delay-100 duration-700 text-gray-300 leading-relaxed" data-scroll data-scroll-repeat data-scroll-class="opacity-100">Speech is generated on your own hardware. If that fails, ALFR3D falls back to Google's text-to-speech service, which receives the sentence being spoken.</p>
                     <p class="opacity-0 transition-opacity delay-100 duration-700 text-gray-300 leading-relaxed" data-scroll data-scroll-repeat data-scroll-class="opacity-100">Because ALFR3D Core is self-hosted, you're the one in control of retention and deletion — back it up, wipe it, or move it however you like. We can't do any of that for you, because we don't have a copy.</p>
                   </div>
                 </div>
@@ -135,14 +138,16 @@
                 <h2 class="font-display font-bold accent-text-gray text-4xl md:text-6xl">Alfr3d Deck — the Android app</h2>
                 <hr class="my-4 accent-border-gray border-t-2 opacity-40">
                 <div class="w-full mt-10 flex justify-start">
-                  <div class="max-w-md space-y-6">
+                  <div class="w-full space-y-6">
                     <p class="opacity-0 transition-opacity delay-100 duration-700 text-gray-300 leading-relaxed" data-scroll data-scroll-repeat data-scroll-class="opacity-100">Alfr3d Deck is a home-screen replacement for Android, with no ads, no analytics SDKs, and no crash-reporting SDKs. This is the policy that applies to it.</p>
-                    <p class="opacity-0 transition-opacity delay-100 duration-700 text-gray-300 leading-relaxed" data-scroll data-scroll-repeat data-scroll-class="opacity-100">The launcher does not collect, transmit, sell, or share your personal data with us or any third party. Contacts, calendar, and file search results are read locally to power the Search Panel and never leave your device. The media-control window reads the OS's active media-session list (title, artist, app), never notification content. The &quot;Lock&quot; action uses Android's on-demand device-lock API only — no other device-admin policy is requested.</p>
-                    <p class="opacity-0 transition-opacity delay-100 duration-700 text-gray-300 leading-relaxed" data-scroll data-scroll-repeat data-scroll-class="opacity-100">The only network requests the launcher makes are to an ALFR3D backend, if and only if you configure one yourself in Settings — the same self-hosted instance described above, under your control — and to your device's default browser when you explicitly choose to search the web.</p>
+                    <p class="opacity-0 transition-opacity delay-100 duration-700 text-gray-300 leading-relaxed" data-scroll data-scroll-repeat data-scroll-class="opacity-100">The launcher sends nothing to us and does not sell your data. Contacts, device calendar and file search results are read locally and never leave your device. The media-control window reads the OS's active media-session list (title, artist, app). The &quot;Lock&quot; action uses Android's on-demand device-lock API only — no other device-admin policy is requested.</p>
+                    <p class="opacity-0 transition-opacity delay-100 duration-700 text-gray-300 leading-relaxed" data-scroll data-scroll-repeat data-scroll-class="opacity-100">The launcher talks to an ALFR3D backend only if you configure one yourself in Settings — the same self-hosted instance described above, under your control. When you choose to search the web or get directions, it hands that to your browser or maps app.</p>
                     <p class="opacity-0 transition-opacity delay-100 duration-700 text-gray-300 leading-relaxed" data-scroll data-scroll-repeat data-scroll-class="opacity-100">The one paid feature, Alfr3d Deck Pro, is a one-time unlock purchased through Google Play Billing. Google processes that payment; we receive confirmation that you own the unlock, never your payment details.</p>
                     <p class="opacity-0 transition-opacity delay-100 duration-700 text-gray-300 leading-relaxed" data-scroll data-scroll-repeat data-scroll-class="opacity-100">App-ranking data (which apps you use most) is stored locally on-device using Android's DataStore and is never transmitted anywhere. Uninstalling the launcher removes it.</p>
                     <p class="opacity-0 transition-opacity delay-100 duration-700 text-gray-300 leading-relaxed" data-scroll data-scroll-repeat data-scroll-class="opacity-100">The built-in File Explorer window does not ask for Android's &quot;all files access&quot; permission. It browses the launcher's own storage, plus any folders you choose yourself through Android's system folder picker — it can only see a folder after you pick it, and you can remove a folder again at any time. Nothing you view or manage there is ever transmitted anywhere; it is a local file manager, full stop.</p>
-                    <p class="opacity-0 transition-opacity delay-100 duration-700 text-gray-300 leading-relaxed" data-scroll data-scroll-repeat data-scroll-class="opacity-100">If you connect an ALFR3D backend and Context Awareness is active, the launcher periodically reports aggregate attention-telemetry counts to it — how many times you've unlocked the device, how many times you've switched between launcher windows, and how long you spent in each window type — roughly every 15 minutes. No app names, window contents, or anything typed or viewed is included, only these counts and durations, and none of it is sent anywhere if you haven't configured a backend.</p>
+                    <p class="opacity-0 transition-opacity delay-100 duration-700 text-gray-300 leading-relaxed" data-scroll data-scroll-repeat data-scroll-class="opacity-100">If you connect an ALFR3D backend and Context Awareness is active, the launcher periodically reports aggregate attention-telemetry counts to it — how many times you've unlocked the device, how many times you've switched between launcher windows, and how long you spent in each window type — roughly every 15 minutes. No app names, window contents, or anything typed or viewed is included in these counts.</p>
+                    <p class="opacity-0 transition-opacity delay-100 duration-700 text-gray-300 leading-relaxed" data-scroll data-scroll-repeat data-scroll-class="opacity-100">With a backend configured, the launcher also reports its own state about every five minutes (battery level and charging, Do Not Disturb, headset, network type and quality, screen orientation, and whether phone speech is on), which of its windows is active, and which ALFR3D cards you saw and how you answered them. It also sends the commands you give, such as switching a device.</p>
+                    <p class="opacity-0 transition-opacity delay-100 duration-700 text-gray-300 leading-relaxed" data-scroll data-scroll-repeat data-scroll-class="opacity-100">Spoken notifications are off by default. If you turn them on, the launcher reads who a message or call is from, and from which app, speaks it, and records it in your backend's household history. It never reads the message itself. If your backend uses an LLM to word announcements, the sender's name in a message announcement goes to that provider.</p>
                     <p class="opacity-0 transition-opacity delay-100 duration-700 text-gray-300 leading-relaxed" data-scroll data-scroll-repeat data-scroll-class="opacity-100">Location reporting is a separate, off-by-default feature. Only if you turn on &quot;Report this device's location to ALFR3D&quot; in Settings *and* grant the permission does the launcher capture an approximate (coarse, ~2 km accuracy — never precise) location while the app is open, sending it to your configured backend roughly every 30 minutes so it can learn your household's comings and goings. Nothing is captured while the launcher is in the background. Turning the toggle off stops all of it immediately, and the reference ALFR3D backend keeps this location history for 2 years (730 days) before deleting it automatically.</p>
                   </div>
                 </div>
@@ -160,7 +165,7 @@
                 <h2 class="font-display font-bold accent-text-gray text-4xl md:text-6xl">ALFR3D Kit, Relay, and Alfr3d Uplink — not yet available</h2>
                 <hr class="my-4 accent-border-gray border-t-2 opacity-40">
                 <div class="w-full mt-10 flex justify-start">
-                  <div class="max-w-md space-y-6">
+                  <div class="w-full space-y-6">
                     <p class="opacity-0 transition-opacity delay-100 duration-700 text-gray-300 leading-relaxed" data-scroll data-scroll-repeat data-scroll-class="opacity-100">None of these exist yet — the Kit hasn't shipped, and Relay and Alfr3d Uplink haven't been built. Nothing in this section collects any data today; we're publishing our design commitments now so they're on record before launch, and we'll update this policy — with a new &quot;last updated&quot; date, at this same URL — before any of it goes live.</p>
                     <p class="opacity-0 transition-opacity delay-100 duration-700 text-gray-300 leading-relaxed" data-scroll data-scroll-repeat data-scroll-class="opacity-100">Relay, the planned remote-access layer, is designed as a dumb pipe — an encrypted tunnel between your ALFR3D instance and your own client, relayed through our infrastructure without our servers ever seeing plaintext home data. Alfr3d Uplink adds push notifications, hosted encrypted backups, and personality features on top.</p>
                     <p class="opacity-0 transition-opacity delay-100 duration-700 text-gray-300 leading-relaxed" data-scroll data-scroll-repeat data-scroll-class="opacity-100">Subscribing to Relay or Alfr3d Uplink will require a billing identity (an email and payment method, handled through Stripe) — deliberately kept separate from the login you use inside your own household's ALFR3D instance. Knowing you're a subscriber won't give us, or anyone at Littl3.1, access to your home data.</p>
@@ -180,7 +185,7 @@
                 <h2 class="font-display font-bold accent-text-gray text-4xl md:text-6xl">Children's privacy</h2>
                 <hr class="my-4 accent-border-gray border-t-2 opacity-40">
                 <div class="w-full mt-10 flex justify-start">
-                  <div class="max-w-md space-y-6">
+                  <div class="w-full space-y-6">
                     <p class="opacity-0 transition-opacity delay-100 duration-700 text-gray-300 leading-relaxed" data-scroll data-scroll-repeat data-scroll-class="opacity-100">Nothing Littl3.1 Engineering operates is directed at children, and we don't knowingly collect personal data from anyone under 13. Since littl31.com collects nothing and ALFR3D Core runs entirely on hardware the user controls, there's generally nothing here for us to collect from anyone, of any age.</p>
                   </div>
                 </div>
@@ -198,7 +203,7 @@
                 <h2 class="font-display font-bold accent-text-gray text-4xl md:text-6xl">Your data, your control</h2>
                 <hr class="my-4 accent-border-gray border-t-2 opacity-40">
                 <div class="w-full mt-10 flex justify-start">
-                  <div class="max-w-md space-y-6">
+                  <div class="w-full space-y-6">
                     <p class="opacity-0 transition-opacity delay-100 duration-700 text-gray-300 leading-relaxed" data-scroll data-scroll-repeat data-scroll-class="opacity-100">For anything self-hosted — ALFR3D Core, and by extension Alfr3d Deck's optional backend connection — you already hold all the data. Export it, delete it, or move it however you like; we have no copy to act on.</p>
                     <p class="opacity-0 transition-opacity delay-100 duration-700 text-gray-300 leading-relaxed" data-scroll data-scroll-repeat data-scroll-class="opacity-100">For anything that does touch us directly — an email you send us, a future Stripe subscription — email athos@littl31.com and we'll act on a request to access, correct, or delete it.</p>
                     <p class="opacity-0 transition-opacity delay-100 duration-700 text-gray-300 leading-relaxed" data-scroll data-scroll-repeat data-scroll-class="opacity-100">Littl3.1 Engineering is a registered business in Ontario, Canada, and this policy applies to visitors and users wherever they're located.</p>
@@ -218,7 +223,7 @@
                 <h2 class="font-display font-bold accent-text-gray text-4xl md:text-6xl">Changes to this policy</h2>
                 <hr class="my-4 accent-border-gray border-t-2 opacity-40">
                 <div class="w-full mt-10 flex justify-start">
-                  <div class="max-w-md space-y-6">
+                  <div class="w-full space-y-6">
                     <p class="opacity-0 transition-opacity delay-100 duration-700 text-gray-300 leading-relaxed" data-scroll data-scroll-repeat data-scroll-class="opacity-100">If this policy changes, the &quot;Last updated&quot; date at the top will change and the new version will be published at this same URL. Material changes — a new product going live, a new category of data collection — will also get a note in the section they affect.</p>
                   </div>
                 </div>
@@ -236,7 +241,7 @@
                 <h2 class="font-display font-bold accent-text-gray text-4xl md:text-6xl">Questions</h2>
                 <hr class="my-4 accent-border-gray border-t-2 opacity-40">
                 <div class="w-full mt-10 flex justify-start">
-                  <div class="max-w-md space-y-6">
+                  <div class="w-full space-y-6">
                     <p class="opacity-0 transition-opacity delay-100 duration-700 text-gray-300 leading-relaxed" data-scroll data-scroll-repeat data-scroll-class="opacity-100">Email athos@littl31.com — that's a real inbox we read, not a support ticket queue.</p>
                   </div>
                 </div>

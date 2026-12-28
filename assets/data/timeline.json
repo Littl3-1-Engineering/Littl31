@@ -50,7 +50,7 @@
       "Gained the leave-by travel-guidance display, backed by the new self-hosted routing engine.",
       "Repo migrated to the Littl3-1-Engineering GitHub org."
     ],
-    "source": "https://github.com/Littl3-1-Engineering/alfr3d_deck"
+    "source": null
   },
   {
     "id": "sa-cards-2026-08",
@@ -69,7 +69,7 @@
       "Attention telemetry: the launcher reports rolling attention and dwell telemetry to a new backend endpoint, feeding the focus and wind-down signals.",
       "All four were built and unit-tested on both sides, but none was verified on-device, and the rhythm-break baselines had no real data accumulated yet."
     ],
-    "source": "https://github.com/Littl3-1-Engineering/alfr3d_deck/pull/155"
+    "source": null
   },
   {
     "id": "littl31-2026-08",
@@ -245,7 +245,7 @@
     "status": "Backburner",
     "date": "2026-10-21",
     "description": "Pre-commit checks, secret scanning, dependency updates, linting and CI are now in place on all three repos. Only Aikido security scanning remains, blocked on a paid plan.",
-    "source": "https://github.com/Littl3-1-Engineering/alfr3d_deck/commit/ad057618b2bd0a7f127ea44f505935bb25785c43"
+    "source": null
   },
   {
     "id": "smartthings-generic-control-gap",
@@ -282,7 +282,7 @@
     "status": "Backburner",
     "date": null,
     "description": "Push notifications to the launcher; depends on Alfr3d Uplink Phase 3 shipping first.",
-    "source": "https://github.com/Littl3-1-Engineering/alfr3d_deck"
+    "source": null
   },
   {
     "id": "spotify-nowplaying-launcher-push",
@@ -419,7 +419,7 @@
     "status": "Backburner",
     "date": "2026-09-16",
     "description": "The household's hardware can scan for BLE devices just fine, but real scans found no personal device (phone, watch) with a stable enough identity to track -- modern phones deliberately rotate their Bluetooth address. Only fixed smart-home gear (TVs, a smart light) stayed identifiable, which isn't useful as a presence signal. Re-checked again a few weeks later, just in case -- same result, same devices, same verdict. Set aside unless a wearable with a genuinely stable address enters the household.",
-    "source": "https://github.com/Littl3-1-Engineering/alfr3d/blob/main/todo/todo_ble_presence_sensing.md"
+    "source": "https://github.com/Littl3-1-Engineering/alfr3d/blob/main/todo/sa/todo_ble_presence_sensing.md"
   },
   {
     "id": "transition-learning-stopped",
@@ -430,8 +430,8 @@
     ],
     "status": "Backburner",
     "date": "2026-08-30",
-    "description": "A planned next step for the household event log -- noticing that one event usually follows another, and gently flagging it when it doesn't. Re-checked on real data on 2026-10-31 after about two months and 15,000 structured events: still stopped. The pairs that stand out are one entity's own lifecycle, like a track starting then stopping, and the sequences a household cares about (arriving then lights or music, a routine then a device) have no signal or no producer yet. Any window or threshold picked now would be invented.",
-    "source": "https://github.com/Littl3-1-Engineering/alfr3d/blob/main/todo/todo_transition_learning.md"
+    "description": "A planned next step for the household event log -- noticing that one event usually follows another, and gently flagging it when it doesn't. Re-checked on real data on 2026-10-31 after about two months and 15,000 structured events: still stopped. The pairs that stand out are one entity's own lifecycle, like a track starting then stopping, and the sequences a household cares about (arriving then lights or music, a routine then a device) have no signal or no producer yet. Any window or threshold picked now would be invented. Update 2026-12-27: a narrower form of prediction (when a switch will next change) has restarted. Learning event-to-event sequences is still stopped.",
+    "source": "https://github.com/Littl3-1-Engineering/alfr3d/blob/main/todo/sa/todo_transition_learning.md"
   },
   {
     "id": "compact-settings-redesign",
@@ -443,7 +443,7 @@
     "status": "Backburner",
     "date": "2026-10-03",
     "description": "The compact one-window settings mode on the launcher is getting a proper design pass in Figma before more building: narrow screens, every theme and accessibility sizes. Not started.",
-    "source": "https://github.com/Littl3-1-Engineering/alfr3d_deck/tree/main/todo"
+    "source": null
   },
   {
     "id": "backend-settings-in-deck",
@@ -456,7 +456,7 @@
     "status": "Backburner",
     "date": "2026-10-03",
     "description": "Household settings that live in the web interface today will also be reachable from the launcher's Settings, respecting each person's role. Designed, not started.",
-    "source": "https://github.com/Littl3-1-Engineering/alfr3d_deck/tree/main/todo"
+    "source": null
   },
   {
     "id": "device-controls-refresh",
@@ -468,7 +468,7 @@
     "status": "Backburner",
     "date": "2026-10-03",
     "description": "Smart-home device controls are getting a visual refresh: smoother, quieter animations and a cyan-only palette, with magenta kept strictly for faults. Not started.",
-    "source": "https://github.com/Littl3-1-Engineering/alfr3d_deck/tree/main/todo"
+    "source": null
   },
   {
     "id": "theme-sync",
@@ -492,7 +492,7 @@
     "status": "Shipped",
     "date": "2026-10-05",
     "description": "The scrolling activity log over the wallpaper, the status screen and the built-in terminal now show event times in your phone's own timezone instead of UTC, and keep up if you travel. The web interface got the same treatment, and the backend stopped sending a few malformed timestamps that made some entries hard to read. Deployed and checked on a real phone.",
-    "source": "https://github.com/Littl3-1-Engineering/alfr3d_deck/blob/main/todo/todo_ambient_log_local_timezone.md"
+    "source": null
   },
   {
     "id": "sa-learning-foundation",
@@ -516,7 +516,7 @@
     "status": "Shipped",
     "date": "2026-10-13",
     "description": "The launcher follows your account's theme for Deep Cyan, Tactical Amber and Light, with a Settings switch to turn it off; wallpaper and custom-colour themes stay on the phone. Verified on a real phone in both directions and released in Alfr3d Deck 1.0.3.",
-    "source": "https://github.com/Littl3-1-Engineering/alfr3d_deck/commit/d63dfcd"
+    "source": null
   },
   {
     "id": "deck-v1-1-redesign",
@@ -528,7 +528,7 @@
     "status": "Shipped",
     "date": "2026-10-20",
     "description": "Alfr3d Deck gets a full visual redesign without changing what it does. Pick Halo & Whisper, Tactical HUD or Quiet Butler as your home screen; Quiet Butler leads with the most important thing right now, whether that is an urgent alert from Alfr3d or the next event. Radial menu wedges now fit the screen edges in any orientation, and the built-in terminal has been retired.",
-    "source": "https://github.com/Littl3-1-Engineering/alfr3d_deck/releases/tag/v1.1.0"
+    "source": null
   },
   {
     "id": "samurai-wisdom",
@@ -541,7 +541,7 @@
     "status": "Shipped",
     "date": "2026-10-06",
     "description": "A quiet corner of both the phone launcher and the web interface shows a daily samurai quote in vertical kanji, with its reading and meaning, styled to your theme. It can be switched off in Settings.",
-    "source": "https://github.com/Littl3-1-Engineering/alfr3d_deck/commit/b7a1afb"
+    "source": null
   },
   {
     "id": "phone-speech",
@@ -554,7 +554,7 @@
     "status": "Shipped",
     "date": "2026-10-16",
     "description": "With spoken notifications turned on, Alfr3d now speaks through your phone when the house is empty, even with the screen locked, and stays silent if no phone is listening. When you are home it keeps speaking from the house as before.",
-    "source": "https://github.com/Littl3-1-Engineering/alfr3d_deck/commit/ef84205"
+    "source": null
   },
   {
     "id": "compact-settings",
@@ -566,7 +566,7 @@
     "status": "Shipped",
     "date": "2026-10-04",
     "description": "An optional one-window Settings layout with no tabs, built from the launcher's glowing HUD rings, with a 50-design ring catalog to choose from. A Figma redesign pass is still ahead.",
-    "source": "https://github.com/Littl3-1-Engineering/alfr3d_deck/commit/bb1bff0"
+    "source": null
   },
   {
     "id": "backend-2026-09",
@@ -628,7 +628,7 @@
       "A real crash was found and fixed: reinstalling or restoring the launcher onto a new phone could crash it on every launch because Android's backup restored sign-in data whose key does not survive. It now recovers on its own.",
       "Play Store prep: targeting Android 16, code shrinking verified on a device, a privacy-policy gap closed, the listing rewritten, and device deletion added to the Devices window."
     ],
-    "source": "https://github.com/Littl3-1-Engineering/alfr3d_deck"
+    "source": null
   },
   {
     "id": "littl31-2026-09",
@@ -656,7 +656,7 @@
     "status": "Backburner",
     "date": "2026-10-21",
     "description": "A review of exactly what sits behind the C$8 Pro unlock, checking that the app and the pricing copy promise the same thing, and deciding where the new features (Compact Settings, Samurai Wisdom, theme sync) belong. Core usability stays free. Not started.",
-    "source": "https://github.com/Littl3-1-Engineering/alfr3d_deck/tree/main/todo"
+    "source": null
   },
   {
     "id": "precise-location",
@@ -681,7 +681,7 @@
     "status": "Shipped",
     "date": "2026-10-06",
     "description": "Settings to choose a transparent or solid status bar and the icon style (light, dark or automatic) are in the launcher's Settings.",
-    "source": "https://github.com/Littl3-1-Engineering/alfr3d_deck/tree/main/todo"
+    "source": null
   },
   {
     "id": "camera-credentials-encrypted",
@@ -717,7 +717,7 @@
     "status": "Backburner",
     "date": "2026-08-27",
     "description": "When an event has an address, the launcher will offer both Open in Maps (in your default maps app) and Open in Calendar, instead of guessing which you meant.",
-    "source": "https://github.com/Littl3-1-Engineering/alfr3d_deck"
+    "source": null
   },
   {
     "id": "transactional-email",
@@ -754,7 +754,7 @@
     "status": "Shipped",
     "date": "2026-10-22",
     "description": "On the Tactical HUD home, panels now do something when you tap them: the situation report opens your brief and the household panel opens the residents list, next to the daily samurai wisdom card. Compact Settings now lets you switch home style and visual effects from the one-page layout, and the radial menu no longer gets blocked by open windows.",
-    "source": "https://github.com/Littl3-1-Engineering/alfr3d_deck/releases/tag/v1.1.1"
+    "source": null
   },
   {
     "id": "sa-cutovers-2",
@@ -779,7 +779,7 @@
     "status": "Shipped",
     "date": "2026-10-26",
     "description": "Your Alfr3d now makes its own private certificate authority at home, and keeps its HTTPS certificate current whenever its network address changes. The Deck pairs with that authority once, after you confirm its fingerprint, so a new IP address or router no longer breaks the connection. If the authority ever changes, the Deck warns you instead of trusting it. Works with local certificates only, no public certificate authority needed. Existing installs pair once more. Ships in Deck 1.2.0.",
-    "source": "https://github.com/Littl3-1-Engineering/alfr3d_deck/releases/tag/v1.2.0"
+    "source": null
   },
   {
     "id": "sa-cutovers",
@@ -804,7 +804,7 @@
     "status": "Shipped",
     "date": "2026-11-08",
     "description": "Quick Controls in the Devices window now match Compact Settings: a grid of cyber-button tiles, each with its own ring shape. Tap a tile to flip a device, long-press for its full controls, and sensors like temperature and humidity show their reading right in the tile. Behind it, Alfr3d now notices when a device is removed from Home Assistant or renamed there, so your favorites follow the device instead of pointing at a ghost.",
-    "source": "https://github.com/Littl3-1-Engineering/alfr3d_deck/pull/62"
+    "source": null
   },
   {
     "id": "card-feedback-semantics",
@@ -997,7 +997,7 @@
     "status": "In Progress",
     "date": "2026-11-20",
     "description": "When a card is swiped away in the Deck's brief, Alfr3d now records which appearance of the card it was, so it can later tell a card that is never wanted from one that was just badly timed. Merged; still to be checked on a real phone and released.",
-    "source": "https://github.com/Littl3-1-Engineering/alfr3d_deck/pull/74"
+    "source": null
   },
   {
     "id": "routine-times-local",
@@ -1021,7 +1021,7 @@
     "status": "In Progress",
     "date": "2026-11-27",
     "description": "Each routine in the Deck now has an edit button for its name, time, repeat and on/off switch. Routines Alfr3d depends on by name, such as sunrise and sunset, are protected from being renamed, and their times follow the sun instead of being set by hand. Editing what a routine triggers on and does is still to come. Checked on a real phone; not yet released.",
-    "source": "https://github.com/Littl3-1-Engineering/alfr3d_deck/pull/86"
+    "source": null
   },
   {
     "id": "site-layout-restored",
@@ -1033,6 +1033,67 @@
     "status": "Shipped",
     "date": "2026-12-27",
     "description": "An automated dependency upgrade moved the site to a new major version of its styling framework, and pages lost their layout: the home page showed little more than a giant logo. The site is back on the previous version, and automatic major upgrades of that framework are now switched off.",
+    "source": null
+  },
+  {
+    "id": "routine-switch-actions",
+    "milestone": "Routines can switch Home Assistant lights",
+    "phase": "Present",
+    "product": [
+      "Backend"
+    ],
+    "status": "Shipped",
+    "date": "2026-12-07",
+    "description": "A scheduled routine could report that it had run while no light changed. Routines now have their own turn on and turn off actions for Home Assistant switches and lights.",
+    "source": "https://github.com/Littl3-1-Engineering/alfr3d/pull/532"
+  },
+  {
+    "id": "lamp-and-presence-accuracy",
+    "milestone": "Better guesses about lamps and about who is away",
+    "phase": "Present",
+    "product": [
+      "Backend"
+    ],
+    "status": "Shipped",
+    "date": "2026-12-27",
+    "description": "The lamp predictor now asks whether someone at home will change a switch in the next hour, and ignores what routines did. How far Alfr3d trusts presence now depends on whether it was right overnight, not on how often a phone is seen.",
+    "source": "https://github.com/Littl3-1-Engineering/alfr3d/pull/547"
+  },
+  {
+    "id": "recommendation-cards",
+    "milestone": "Suggestion cards you accept with a tap",
+    "phase": "Present",
+    "product": [
+      "Backend",
+      "Deck"
+    ],
+    "status": "In Progress",
+    "date": "2026-12-27",
+    "description": "When Alfr3d is more than 80% confident about a habit, it can offer to do it. Nothing moves until you tap accept, and your answers raise or lower its confidence. Built and merged; no real answers yet.",
+    "source": "https://github.com/Littl3-1-Engineering/alfr3d/pull/550"
+  },
+  {
+    "id": "deck-1-2-5",
+    "milestone": "Alfr3d Deck 1.2.5",
+    "phase": "Present",
+    "product": [
+      "Deck"
+    ],
+    "status": "Shipped",
+    "date": "2026-12-27",
+    "description": "Deck can speak Alfr3d's messages whether you are home or away, and offers a solid home background colour. It also signs out before switching to a different server, and picks up security and dependency patches.",
+    "source": null
+  },
+  {
+    "id": "site-honesty-privacy-refresh",
+    "milestone": "Honesty and privacy pages brought up to date",
+    "phase": "Present",
+    "product": [
+      "littl31.com"
+    ],
+    "status": "Shipped",
+    "date": "2026-12-27",
+    "description": "The honesty page now covers suggestion cards and what still is not built, and withdraws a claim that learned data can be reset. The privacy policy now lists the outside services the backend calls and what Deck reports to your own server.",
     "source": null
   }
 ]
