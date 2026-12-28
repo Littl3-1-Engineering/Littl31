@@ -1059,6 +1059,18 @@
     "source": null
   },
   {
+    "id": "deck-1-2-6",
+    "milestone": "Alfr3d Deck 1.2.6",
+    "phase": "Present",
+    "product": [
+      "Deck"
+    ],
+    "status": "Shipped",
+    "date": "2026-12-27",
+    "description": "A privacy fix: Deck now sends nothing until you set a server address. Earlier versions could try to send status reports to a built-in placeholder address.",
+    "source": null
+  },
+  {
     "id": "site-honesty-privacy-refresh",
     "milestone": "Honesty and privacy pages brought up to date",
     "phase": "Present",
