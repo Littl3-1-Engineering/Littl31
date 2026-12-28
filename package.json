@@ -11,7 +11,7 @@
     "dev": "run-p server watch",
     "deploy": "run-s build:prod release",
     "prehtml": "js-yaml src/content.yml > dist/content.json",
-    "html": "pug -O dist/content.json -P src/index.pug src/alfr3d.pug src/lab.pug src/timeline.pug src/privacy.pug src/terms.pug src/honesty.pug -o dist",
+    "html": "pug -O dist/content.json -P src/index.pug src/alfr3d.pug src/lab.pug src/timeline.pug src/privacy.pug src/terms.pug src/honesty.pug src/concierge.pug -o dist",
     "posthtml": "rimraf dist/content.json",
     "css": "stylus src/css/index.styl --include node_modules --include-css --print | postcss -o dist/css/style.css --config conf",
     "js:dev": "browserify src/js/index.js -o dist/js/main.js -d -t [ babelify --presets [ @babel/preset-env ] ]",
@@ -36,7 +36,8 @@
     "watch:js": "onchange 'src/**/*.js' -- npm run js:dev",
     "watch": "run-p watch:*",
     "functions:dev": "wrangler pages dev public --compatibility-date=2026-08-26 --compatibility-flags=nodejs_compat",
-    "functions:deploy": "wrangler pages deploy public --project-name=littl31-api"
+    "functions:deploy": "wrangler pages deploy public --project-name=littl31-api",
+    "waitlist": "wrangler d1 execute littl31-waitlist --remote --command \"SELECT created_at, interest, email, note FROM waitlist ORDER BY id DESC\""
   },
   "dependencies": {
     "locomotive-scroll": "^4.0.6",

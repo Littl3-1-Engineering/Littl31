@@ -281,3 +281,51 @@ mixin seoHead(m, path, ld)
   if path === 'alfr3d'
     - graph.push({ '@type': 'SoftwareApplication', name: 'ALFR3D', applicationCategory: 'HomeAutomationApplication', operatingSystem: 'Linux, Android', description: m.description, url: url, image: image, license: 'https://fsl.software/', publisher: { '@id': origin + '/#org' } })
   script(type='application/ld+json')!= JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c')
+
+//- Waitlist form, driven by src/js/waitlist.js and stored by
+//- functions/api/waitlist.js. The button stays disabled until the script runs.
+mixin waitlistForm(form, email)
+  .flex.items-center.justify-center(class='p-4 md:p-8')
+    .max-w-screen-lg.w-full.relative.window-frame.accent-amber
+      .window-tab
+      .window-body
+        .window-titlebar
+          span.window-dot
+          span.font-mono(class='text-xs uppercase tracking-widest text-gray-300')= form.eyebrow
+        .window-content(class='p-8 md:p-12')
+          h2.font-display.font-bold.accent-text-amber(class='text-4xl md:text-6xl')= form.title
+          hr.my-4(class='accent-border-amber border-t-2 opacity-40')
+          p.text-gray-300.leading-relaxed(class='max-w-2xl')= form.lead
+          form.mt-8(
+            class='max-w-2xl',
+            method='post',
+            data-waitlist-form,
+            data-endpoint=form.endpoint,
+            data-email=email,
+            data-sending=form.sending,
+            data-done=form.done,
+            data-failed=form.failed
+          )
+            .space-y-6(data-waitlist-fields)
+              div
+                label.block.mb-2.text-sm.text-gray-300(for='waitlist-interest')= form.interestLabel
+                select#waitlist-interest.waitlist-field(name='interest', required)
+                  for option in form.interests
+                    option(value=option.value)= option.text
+              div
+                label.block.mb-2.text-sm.text-gray-300(for='waitlist-email')= form.emailLabel
+                input#waitlist-email.waitlist-field(type='email', name='email', autocomplete='email', maxlength='254', required)
+              div
+                label.block.mb-2.text-sm.text-gray-300(for='waitlist-note')= form.noteLabel
+                textarea#waitlist-note.waitlist-field(name='note', rows='4', maxlength='1000')
+              .waitlist-trap(aria-hidden='true')
+                label(for='waitlist-website') Website
+                input#waitlist-website(type='text', name='website', tabindex='-1', autocomplete='off')
+              p.text-sm.text-gray-400.leading-relaxed
+                | #{form.consent} 
+                a.underline(href='privacy.html') Privacy policy
+              button.btn-glow.accent-amber(type='submit', disabled, data-waitlist-submit)= form.submit
+            p.mt-6.leading-relaxed(role='status', tabindex='-1', data-waitlist-status)
+            noscript
+              p.text-gray-300 #{form.noscript} 
+                a.underline(href='mailto:' + email)= email

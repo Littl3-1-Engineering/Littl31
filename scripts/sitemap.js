@@ -8,6 +8,7 @@ const ORIGIN = 'https://www.littl31.com'
 const PAGES = [
   { path: '', priority: '1.0' },
   { path: 'alfr3d', priority: '0.9' },
+  { path: 'concierge', priority: '0.9' },
   { path: 'timeline', priority: '0.7' },
   { path: 'honesty', priority: '0.6' },
   { path: 'lab', priority: '0.5' },

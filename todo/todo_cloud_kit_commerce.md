@@ -24,6 +24,9 @@ aren't built (Phase C gate unchanged).
 project (the "aren't set" notes above are historical). No `STRIPE_PRICE_*` is configured: all four
 products return 503. No frontend, no subscriber storage.
 
+**2026-12-28 — waitlist form replaces the `mailto:` links.** Kit and Uplink CTAs open the form on
+`concierge.html`, and Concierge leads the product page. Setup: `todo/todo_waitlist_form.md`.
+
 ## Goal
 Give the ALFR3D Kit and ALFR3D Cloud pricing sections on this site a real path from "interested
 visitor" to "paying customer," phased so early steps cost nothing and commit to nothing, and later

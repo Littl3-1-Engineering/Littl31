@@ -21,6 +21,7 @@ Live at **[www.littl31.com](https://www.littl31.com/)**.
 
 - **Home** (`index.pug`) — pitch, highlights (self-hosted, no ads ever, free core forever), and an about/CTA into the Lab.
 - **ALFR3D** (`alfr3d.pug`) — the flagship product page: Alfr3d Kit, Alfr3d Deck, ALFR3D Core and Alfr3d Uplink, with pricing tiers and an info popover per tier.
+- **Concierge** (`concierge.pug`) — the hands-on install offer and the waitlist form, stored by `functions/api/waitlist.js`.
 - **Honesty** (`honesty.pug`) — what was investigated and stopped, rejected, only partly shipped or not built yet, and the rules the product follows.
 - **Timeline** (`timeline.pug`) — history, current features, upcoming work, roadmap and cancelled items, from `src/assets/data/timeline.json`.
 - **Privacy** and **Terms** (`privacy.pug`, `terms.pug`).

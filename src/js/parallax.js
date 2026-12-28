@@ -51,4 +51,14 @@ setTimeout(() => {
     e.preventDefault()
     scroll.scrollTo(target)
   })
+
+  // The same applies to a #hash the page was opened with (concierge.html?for=kit#request).
+  const initial = window.location.hash && document.getElementById(window.location.hash.slice(1))
+  if (initial) {
+    // Fonts change the height of everything above the target, so measure after they load.
+    document.fonts.ready.then(() => {
+      scroll.update()
+      scroll.scrollTo(initial, { offset: -72 })
+    })
+  }
 }, 500)

@@ -8,3 +8,10 @@ name = "littl31-api"
 compatibility_date = "2026-08-26"
 compatibility_flags = ["nodejs_compat"]
 pages_build_output_dir = "public"
+
+# Waitlist storage for functions/api/waitlist.js. Uncomment after creating the database and paste
+# the id that wrangler prints (it is not a secret). See todo/todo_waitlist_form.md.
+# [[d1_databases]]
+# binding = "WAITLIST_DB"
+# database_name = "littl31-waitlist"
+# database_id = ""
