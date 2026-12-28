@@ -43,6 +43,17 @@ export function allowedOrigin(request, env) {
   return allowlist.includes(origin) ? origin : null;
 }
 
+// Redirect targets are compared by parsed origin: a string prefix check would also accept
+// https://www.littl31.com.example.net.
+export function isOnOrigin(url, origin) {
+  if (typeof url !== "string") return false;
+  try {
+    return new URL(url).origin === origin;
+  } catch {
+    return false;
+  }
+}
+
 export function corsHeaders(origin) {
   return {
     "Access-Control-Allow-Origin": origin || "null",

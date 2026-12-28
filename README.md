@@ -3,9 +3,9 @@
 [![Deploy](https://github.com/Littl3-1-Engineering/Littl31/actions/workflows/deploy.yml/badge.svg)](https://github.com/Littl3-1-Engineering/Littl31/actions/workflows/deploy.yml)
 [![Get it on Google Play](https://img.shields.io/badge/Google_Play-Alfr3d_Deck-3DDC84?logo=googleplay&logoColor=white)](https://play.google.com/store/apps/details?id=com.alfr3d.launcher)
 
-Littl3.1 Engineering's product/marketing site — a static Pug/Stylus build deployed to GitHub Pages. Showcases [ALFR3D](https://github.com/Littl3-1-Engineering/alfr3d) (self-hosted home automation) and [Nexus Launcher](https://github.com/Littl3-1-Engineering/alfr3d_deck) (its companion Android launcher) as the flagship product, plus a "Lab" page of one-off hardware/LED builds.
+Littl3.1 Engineering's product/marketing site — a static Pug/Stylus build deployed to GitHub Pages. Showcases [ALFR3D](https://github.com/Littl3-1-Engineering/alfr3d) (self-hosted home automation) and [Alfr3d Deck](https://github.com/Littl3-1-Engineering/alfr3d_deck) (its companion Android launcher) as the flagship product, plus a "Lab" page of one-off hardware/LED builds.
 
-Live at **[littl3-1-engineering.github.io/Littl31](https://littl3-1-engineering.github.io/Littl31/)**.
+Live at **[www.littl31.com](https://www.littl31.com/)**.
 
 ## Stack
 
@@ -20,15 +20,18 @@ Live at **[littl3-1-engineering.github.io/Littl31](https://littl3-1-engineering.
 ### Pages
 
 - **Home** (`index.pug`) — pitch, highlights (self-hosted, no ads ever, free core forever), and an about/CTA into the Lab.
-- **ALFR3D** (`alfr3d.pug`) — the flagship product page: Nexus Launcher and ALFR3D Core detail cards with screenshots, pricing tiers (with an info-popover per tier) for Launcher Pro and ALFR3D Cloud/Cloud+, and an ALFR3D Kit teaser.
+- **ALFR3D** (`alfr3d.pug`) — the flagship product page: Alfr3d Kit, Alfr3d Deck, ALFR3D Core and Alfr3d Uplink, with pricing tiers and an info popover per tier.
+- **Honesty** (`honesty.pug`) — what was investigated and stopped, rejected, only partly shipped or not built yet, and the rules the product follows.
+- **Timeline** (`timeline.pug`) — history, current features and roadmap, from `src/assets/data/timeline.json`.
+- **Privacy** and **Terms** (`privacy.pug`, `terms.pug`).
 - **Lab** (`lab.pug`) — R&D/workbench write-ups for one-off hardware builds (LED strips, goggles, tent lighting, an interactive whiteboard).
 
 ## Build & Run
 
-Requires Node >=22 (`cssnano`'s dependency chain uses `Set.prototype.difference`, a Node 22+ builtin; CI is pinned accordingly in `.github/workflows/deploy.yml`).
+Requires Node 26 (the current LTS, pinned in `.nvmrc`, which CI reads) and npm 11 or newer.
 
 ```bash
-npm install
+npm ci
 
 npm run dev          # server + watch: rebuilds on change, serves dist/ at :8080
 npm run build:dev     # one-off dev build (unminified, unhashed assets)

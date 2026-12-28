@@ -8,7 +8,7 @@
 // Not wired to any pricing-card CTA yet: every tier in src/content.yml still renders a mailto:
 // waitlist link, and no STRIPE_PRICE_* vars are set, so every product currently returns 503
 // "not available yet". See todo/todo_cloud_kit_commerce.md (Phase B/C).
-import { getStripe, allowedOrigin, corsHeaders, jsonResponse } from "../../_shared/stripe.js";
+import { getStripe, allowedOrigin, corsHeaders, jsonResponse, isOnOrigin } from "../../_shared/stripe.js";
 import { resolveProduct } from "../../_shared/catalog.js";
 
 export async function onRequestOptions({ request, env }) {
@@ -29,7 +29,7 @@ export async function onRequestPost({ request, env }) {
     return jsonResponse({ error: "Invalid JSON body" }, 400, origin);
   }
 
-  const { product, quantity, customerEmail, successUrl, cancelUrl, metadata } = body;
+  const { product, quantity = 1, customerEmail, successUrl, cancelUrl } = body || {};
 
   // Resolve the product key to a { priceId, mode } via the server-side catalog. The caller
   // never chooses the price or the mode — only which catalogued product to buy.
@@ -43,21 +43,25 @@ export async function onRequestPost({ request, env }) {
   }
   // Only allow redirect URLs back to the requesting littl31 origin — a Checkout Session with an
   // attacker-controlled success_url could redirect a paying customer off-site.
-  if (!successUrl.startsWith(origin) || !cancelUrl.startsWith(origin)) {
+  if (!isOnOrigin(successUrl, origin) || !isOnOrigin(cancelUrl, origin)) {
     return jsonResponse({ error: "successUrl/cancelUrl must be on the requesting origin" }, 400, origin);
+  }
+
+  if (!Number.isInteger(quantity) || quantity < 1 || quantity > 10) {
+    return jsonResponse({ error: "quantity must be a whole number from 1 to 10" }, 400, origin);
   }
 
   try {
     const stripe = getStripe(env);
     const session = await stripe.checkout.sessions.create({
       mode: resolved.mode,
-      line_items: [{ price: resolved.priceId, quantity: Number.isInteger(quantity) ? quantity : 1 }],
+      line_items: [{ price: resolved.priceId, quantity }],
       success_url: successUrl,
       cancel_url: cancelUrl,
       customer_email: typeof customerEmail === "string" ? customerEmail : undefined,
       // Stamp the product key onto the session so webhook.js can tell tiers apart later.
-      metadata:
-        metadata && typeof metadata === "object" ? { ...metadata, product } : { product },
+      // Server-set only: nothing the caller sends is trusted as metadata.
+      metadata: { product },
     });
     return jsonResponse({ url: session.url }, 200, origin);
   } catch (err) {

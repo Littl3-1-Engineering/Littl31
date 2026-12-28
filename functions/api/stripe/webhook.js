@@ -37,7 +37,7 @@ export async function onRequestPost({ request, env }) {
     );
   } catch (err) {
     console.error("Stripe webhook signature verification failed:", err.message);
-    return new Response(`Webhook signature verification failed: ${err.message}`, { status: 400 });
+    return new Response("Webhook signature verification failed", { status: 400 });
   }
 
   switch (event.type) {

@@ -4,7 +4,8 @@
   "description": "Automation Engineering",
   "license": "MIT",
   "engines": {
-    "node": ">=22"
+    "node": ">=26",
+    "npm": ">=11"
   },
   "scripts": {
     "dev": "run-p server watch",
@@ -25,8 +26,7 @@
     "prebuild:prod": "run-s clean mkdirs copy:*",
     "build:prod": "cross-env NODE_ENV=prod run-p html css js:prod",
     "postbuild:prod": "npm run hash",
-    "hash": "hashmark **/{main,style}.* -d md5 -l 8 --cwd dist {dir}/{name}.{hash}{ext} | replaceinfiles -S -s 'dist/*.html'",
-    "posthash": "rimraf dist/js/main.js dist/css/style.css",
+    "hash": "node scripts/hash.js",
     "release": "gh-pages -d dist -b live -m 'release updates'",
     "preserver": "npm run build:dev",
     "server": "browser-sync start --server -f dist --ss dist --port 8080 --no-open --no-ui",
@@ -45,9 +45,9 @@
     "tailwindcss": "^2.2.19"
   },
   "devDependencies": {
-    "@babel/core": "^7.29.13",
+    "@babel/core": "^7.29.21",
     "@babel/preset-env": "^7.29.14",
-    "autoprefixer": "^10.7.0",
+    "autoprefixer": "^10.7.1",
     "babelify": "^10.0.0",
     "browser-sync": "^3.0.4",
     "browserify": "^17.0.0",
@@ -55,25 +55,27 @@
     "cross-env": "^10.1.0",
     "cssnano": "^9.6.0",
     "gh-pages": "^6.3.0",
-    "hashmark": "^5.0.0",
     "js-yaml": "^5.4.2",
     "mkdirp": "^3.0.1",
     "npm-run-all": "^4.1.5",
     "onchange": "^7.1.0",
-    "postcss": "^8.5.33",
+    "postcss": "^8.5.35",
     "postcss-cli": "^12.0.0",
     "pug": "^3.0.0",
     "pug-cli": "^1.0.0-alpha6",
-    "replaceinfiles": "^1.1.4",
     "rimraf": "^6.1.4",
     "stylus": "^0.64.0",
-    "wrangler": "^4.166.0"
+    "wrangler": "^4.177.0"
   },
   "overrides": {
     "pug-cli": {
       "pug": "^3.0.4"
     },
     "immutable": "^4.3.9",
-    "sharp": "^0.35.4"
+    "sharp": "^0.35.4",
+    "sha.js": "^2.4.12",
+    "stylus": {
+      "glob": "^14.0.9"
+    }
   }
 }
