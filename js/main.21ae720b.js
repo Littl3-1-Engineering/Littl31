@@ -13603,7 +13603,7 @@ if (root) {
       grouped: true,
       rollup: true,
       match: function match(e) {
-        return e.phase === 'Present' && e.status !== 'In Progress';
+        return e.phase === 'Present' && e.status === 'Shipped';
       },
       sort: sortByDate('desc')
     },
@@ -13622,6 +13622,14 @@ if (root) {
         return e.phase === 'Future' && (e.status === 'Backburner' || e.status === 'Planned');
       },
       sort: sortByDate('asc')
+    },
+    cancelled: {
+      accent: 'gray',
+      grouped: false,
+      match: function match(e) {
+        return e.status === 'Cancelled';
+      },
+      sort: sortByDate('desc')
     }
   };
   var tabsEl = document.querySelector('[data-timeline-tabs]');
