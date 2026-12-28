@@ -322,10 +322,10 @@ mixin waitlistForm(form, email)
                 label(for='waitlist-website') Website
                 input#waitlist-website(type='text', name='website', tabindex='-1', autocomplete='off')
               p.text-sm.text-gray-400.leading-relaxed
-                | #{form.consent} 
+                | #{form.consent + ' '}
                 a.underline(href='privacy.html') Privacy policy
               button.btn-glow.accent-amber(type='submit', disabled, data-waitlist-submit)= form.submit
             p.mt-6.leading-relaxed(role='status', tabindex='-1', data-waitlist-status)
             noscript
-              p.text-gray-300 #{form.noscript} 
+              p.text-gray-300 #{form.noscript + ' '}
                 a.underline(href='mailto:' + email)= email
