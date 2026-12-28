@@ -236,15 +236,15 @@
   {
     "id": "repo-tooling-standardization",
     "milestone": "Repo tooling standardization (all 3 repos)",
-    "phase": "Future",
+    "phase": "Present",
     "product": [
       "Backend",
       "Deck",
       "littl31.com"
     ],
-    "status": "Backburner",
-    "date": "2026-10-21",
-    "description": "Pre-commit checks, secret scanning, dependency updates, linting and CI are now in place on all three repos. Only Aikido security scanning remains, blocked on a paid plan.",
+    "status": "Shipped",
+    "date": "2026-09-08",
+    "description": "Pre-commit checks, secret scanning, dependency updates, linting and CI are in place on all three repos.",
     "source": null
   },
   {
@@ -381,7 +381,7 @@
     ],
     "status": "Backburner",
     "date": "2026-10-21",
-    "description": "CI is live and the site's CSP, clickjacking and GitHub Actions hardening shipped in September. What is left is triaging vulnerabilities from Aikido scanning, blocked on a paid plan.",
+    "description": "CI is live and the site's CSP, clickjacking and GitHub Actions hardening shipped in September. What is left is Aikido security scanning across all three repos and working through what it finds, blocked on a paid plan.",
     "source": null
   },
   {
@@ -685,13 +685,25 @@
   {
     "id": "launcher-open-in-maps",
     "milestone": "Open in Maps from calendar events",
+    "phase": "Present",
+    "product": [
+      "Deck"
+    ],
+    "status": "Shipped",
+    "date": "2026-08-27",
+    "description": "When a calendar event with an address is coming up, the launcher's leave-by card offers Open Maps with directions already filled in. Events without an address open your calendar instead.",
+    "source": null
+  },
+  {
+    "id": "launcher-maps-or-calendar",
+    "milestone": "Choose Maps or Calendar on an event card",
     "phase": "Future",
     "product": [
       "Deck"
     ],
     "status": "Backburner",
     "date": "2026-08-27",
-    "description": "When an event has an address, the launcher will offer both Open in Maps (in your default maps app) and Open in Calendar, instead of guessing which you meant.",
+    "description": "When an event has an address, the card will offer both Open in Maps and Open in Calendar, instead of picking Maps for you.",
     "source": null
   },
   {
@@ -1205,5 +1217,79 @@
     "date": "2026-11-18",
     "description": "Actions you have explicitly granted, run through one audited path with undo. Specified, not built.",
     "source": "https://github.com/Littl3-1-Engineering/alfr3d/blob/main/todo/sa/todo_l3_executor_spec.md"
+  },
+  {
+    "id": "spoken-notifications",
+    "milestone": "Alfr3d reads your calls and messages aloud",
+    "phase": "Present",
+    "product": [
+      "Backend",
+      "Deck"
+    ],
+    "status": "Shipped",
+    "date": "2026-10-05",
+    "description": "Turn it on, pick which apps count, and Alfr3d announces incoming calls and messages in its own voice. It goes only to your own server.",
+    "source": null
+  },
+  {
+    "id": "nightly-db-backup",
+    "milestone": "Daily database backups and disk watching",
+    "phase": "Present",
+    "product": [
+      "Backend"
+    ],
+    "status": "Shipped",
+    "date": "2026-10-21",
+    "description": "The household database is backed up every night and kept for seven days, Alfr3d warns when disk space is running out, and you can set quiet hours.",
+    "source": null
+  },
+  {
+    "id": "ha-sync-renames",
+    "milestone": "Renamed or removed Home Assistant devices no longer leave dead switches",
+    "phase": "Present",
+    "product": [
+      "Backend"
+    ],
+    "status": "Shipped",
+    "date": "2026-11-08",
+    "description": "A switch could report success while controlling a device that no longer existed. Alfr3d now follows renames, removes deleted devices and checks a device exists before sending a command.",
+    "source": null
+  },
+  {
+    "id": "context-learning-registry",
+    "milestone": "Every signal Alfr3d learns from is declared in one place",
+    "phase": "Present",
+    "product": [
+      "Backend"
+    ],
+    "status": "Shipped",
+    "date": "2026-11-18",
+    "description": "Each signal now states where it comes from, how long it is kept and how private it is, and a read-only ledger shows what has actually been captured.",
+    "source": null
+  },
+  {
+    "id": "alfr3d-kit",
+    "milestone": "Alfr3d Kit",
+    "phase": "Future",
+    "product": [
+      "Backend",
+      "Uplink"
+    ],
+    "status": "Planned",
+    "date": "2026-08-22",
+    "description": "A pre-flashed mini PC with Alfr3d on it, built to order. No unit has been built yet and nothing can be bought today.",
+    "source": null
+  },
+  {
+    "id": "host-health-dashboard",
+    "milestone": "A fuller health dashboard for the machine Alfr3d runs on",
+    "phase": "Future",
+    "product": [
+      "Backend"
+    ],
+    "status": "Planned",
+    "date": "2026-12-28",
+    "description": "One place to see how the host is doing: services, disk, backups and certificates, in more depth than today's panel. Not started.",
+    "source": null
   }
 ]
