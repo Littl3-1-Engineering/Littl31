@@ -1022,5 +1022,17 @@
     "date": "2026-11-27",
     "description": "Each routine in the Deck now has an edit button for its name, time, repeat and on/off switch. Routines Alfr3d depends on by name, such as sunrise and sunset, are protected from being renamed, and their times follow the sun instead of being set by hand. Editing what a routine triggers on and does is still to come. Checked on a real phone; not yet released.",
     "source": "https://github.com/Littl3-1-Engineering/alfr3d_deck/pull/86"
+  },
+  {
+    "id": "site-layout-restored",
+    "milestone": "littl31.com layout restored",
+    "phase": "Present",
+    "product": [
+      "littl31.com"
+    ],
+    "status": "Shipped",
+    "date": "2026-12-27",
+    "description": "An automated dependency upgrade moved the site to a new major version of its styling framework, and pages lost their layout: the home page showed little more than a giant logo. The site is back on the previous version, and automatic major upgrades of that framework are now switched off.",
+    "source": null
   }
 ]
