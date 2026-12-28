@@ -248,7 +248,7 @@ privacy:
   intro:
     title: Your data stays where you put it.
     lines:
-      - 'Last updated: November 24, 2026.'
+      - 'Last updated: December 27, 2026.'
       - This policy covers everything Littl3.1 Engineering operates — this website (littl31.com), ALFR3D Core, Alfr3d Deck, and the ALFR3D Kit, Relay, and Alfr3d Uplink services once they launch.
       - "The short version: we don't run ads, we don't sell data, and most of what ALFR3D does happens entirely on hardware you own. Where that's not true — Google Play billing, a future hosted relay — we say so plainly below."
   sections:
@@ -271,19 +271,24 @@ privacy:
       lines:
         - ALFR3D Core is software you download and run on your own hardware — a Raspberry Pi, a home server, whatever you choose. There is no Littl3.1-operated server in this picture — your residents, devices, routines, camera streams, and situational-awareness history live in a database that you host, on a network you control. We never see it, store it, or have access to it.
         - Logging into your own ALFR3D instance uses a password you set, hashed and never stored in plain text; sessions use short-lived access tokens and revocable refresh tokens, all issued by your own instance. Credentials for anything you connect — Home Assistant, SmartThings, an ESPHome device, Spotify, an LLM API key — are encrypted at rest in your own database, not sent to us.
-        - Integrations you configure yourself fall into two categories. Local integrations (Home Assistant, SmartThings, ESPHome devices) talk to your own instance over your own network and never touch the internet. A small number of optional integrations (Spotify, an LLM provider like Anthropic) do go out to the internet — but directly from your own ALFR3D instance to that provider, using credentials only you hold. Littl3.1's servers are never in that path.
+        - Home Assistant and ESPHome devices are reached over your own network. Other features do go out to the internet, directly from your own instance or your own browser to the provider. Littl3.1's servers are never in that path.
+        - "Services you connect yourself: SmartThings and Spotify (commands and device or playback data); Google Calendar and Gmail (your events, and the sender and subject of mail — ALFR3D does not read message bodies); OpenWeatherMap (your location, for the forecast); db-ip or ipstack (your public IP address, to estimate where you are); and Anthropic, if you add an API key (the text of announcements to be reworded, which can include names)."
+        - "Lookups that happen without an account: your public IP address is read from ifconfig.me or whatismyipaddress.com; the location written on a calendar event is sent to OpenStreetMap's Nominatim to work out a leave-by time (the route itself is calculated on your hardware); the dashboard loads map tiles from Esri, fonts from Google and avatar images from Gravatar (using a hash of the email address); and it asks GitHub whether a newer release exists."
+        - "Speech is generated on your own hardware. If that fails, ALFR3D falls back to Google's text-to-speech service, which receives the sentence being spoken."
         - Because ALFR3D Core is self-hosted, you're the one in control of retention and deletion — back it up, wipe it, or move it however you like. We can't do any of that for you, because we don't have a copy.
     - id: launcher
       eyebrow: § 4
       title: Alfr3d Deck — the Android app
       lines:
         - Alfr3d Deck is a home-screen replacement for Android, with no ads, no analytics SDKs, and no crash-reporting SDKs. This is the policy that applies to it.
-        - The launcher does not collect, transmit, sell, or share your personal data with us or any third party. Contacts, calendar, and file search results are read locally to power the Search Panel and never leave your device. The media-control window reads the OS's active media-session list (title, artist, app), never notification content. The "Lock" action uses Android's on-demand device-lock API only — no other device-admin policy is requested.
-        - The only network requests the launcher makes are to an ALFR3D backend, if and only if you configure one yourself in Settings — the same self-hosted instance described above, under your control — and to your device's default browser when you explicitly choose to search the web.
+        - The launcher sends nothing to us and does not sell your data. Contacts, device calendar and file search results are read locally and never leave your device. The media-control window reads the OS's active media-session list (title, artist, app). The "Lock" action uses Android's on-demand device-lock API only — no other device-admin policy is requested.
+        - The launcher talks to an ALFR3D backend only if you configure one yourself in Settings — the same self-hosted instance described above, under your control. When you choose to search the web or get directions, it hands that to your browser or maps app.
         - The one paid feature, Alfr3d Deck Pro, is a one-time unlock purchased through Google Play Billing. Google processes that payment; we receive confirmation that you own the unlock, never your payment details.
         - App-ranking data (which apps you use most) is stored locally on-device using Android's DataStore and is never transmitted anywhere. Uninstalling the launcher removes it.
         - The built-in File Explorer window does not ask for Android's "all files access" permission. It browses the launcher's own storage, plus any folders you choose yourself through Android's system folder picker — it can only see a folder after you pick it, and you can remove a folder again at any time. Nothing you view or manage there is ever transmitted anywhere; it is a local file manager, full stop.
-        - If you connect an ALFR3D backend and Context Awareness is active, the launcher periodically reports aggregate attention-telemetry counts to it — how many times you've unlocked the device, how many times you've switched between launcher windows, and how long you spent in each window type — roughly every 15 minutes. No app names, window contents, or anything typed or viewed is included, only these counts and durations, and none of it is sent anywhere if you haven't configured a backend.
+        - If you connect an ALFR3D backend and Context Awareness is active, the launcher periodically reports aggregate attention-telemetry counts to it — how many times you've unlocked the device, how many times you've switched between launcher windows, and how long you spent in each window type — roughly every 15 minutes. No app names, window contents, or anything typed or viewed is included in these counts.
+        - With a backend configured, the launcher also reports its own state about every five minutes (battery level and charging, Do Not Disturb, headset, network type and quality, screen orientation, and whether phone speech is on), which of its windows is active, and which ALFR3D cards you saw and how you answered them. It also sends the commands you give, such as switching a device.
+        - "Spoken notifications are off by default. If you turn them on, the launcher reads who a message or call is from, and from which app, speaks it, and records it in your backend's household history. It never reads the message itself. If your backend uses an LLM to word announcements, the sender's name in a message announcement goes to that provider."
         - Location reporting is a separate, off-by-default feature. Only if you turn on "Report this device's location to ALFR3D" in Settings *and* grant the permission does the launcher capture an approximate (coarse, ~2 km accuracy — never precise) location while the app is open, sending it to your configured backend roughly every 30 minutes so it can learn your household's comings and goings. Nothing is captured while the launcher is in the background. Turning the toggle off stops all of it immediately, and the reference ALFR3D backend keeps this location history for 2 years (730 days) before deleting it automatically.
     - id: hosted-services
       eyebrow: § 5
@@ -415,9 +420,18 @@ honesty:
   intro:
     title: We tell you what we killed, too.
     lines:
-      - Most "AI butler" claims in this category are vaporware. Alfr3d's situational-awareness engine is a two-layer learning system running in production — plus the pieces that were investigated and deliberately stopped, rejected or only partly shipped, on real evidence, published here before anyone had to ask.
+      - Most "AI butler" claims in this category are vaporware. Alfr3d's situational-awareness engine is a two-layer learning system running in production — with a third, suggestion layer only just built on top. Below are the pieces that were investigated and deliberately stopped, rejected, only partly shipped or not built yet, on real evidence, published here before anyone had to ask.
       - This isn't a compliance page. It's the cheapest, most honest proof of the ownership thesis we have — a system that tells you what it can't do yet is more trustworthy than one that quietly fakes it.
+      - 'Last checked: December 27, 2026.'
   sections:
+    - id: suggestions
+      eyebrow: PART SHIPPED · SUGGESTIONS
+      title: Offering to do it for you
+      lines:
+        - "The plan: when Alfr3d is confident about something your household does, it offers to do it. You tap accept or dismiss, and your answers raise or lower its confidence."
+        - "What's built: recommendation cards, shown only above 80% confidence, with an accept button on the web dashboard. It is brand new."
+        - "How narrow it is: the only thing it can predict today is a Home Assistant switch. Replayed over 35 days of one household's history, it would have shown 22 cards and been right on 18, every one of them a suggestion to turn something off around midnight. That is one habit in one house, and there are no real answers yet."
+        - "What isn't built: anything that acts without your tap."
     - id: esphome
       eyebrow: PART SHIPPED · SA-9
       title: Room-level sensors from ESPHome
@@ -434,19 +448,35 @@ honesty:
         - Why it's dead — the household's real Bluetooth adapter is genuinely capable. Two real passive scans found zero stably-identifiable personal devices. Modern phones randomize their BLE MAC address specifically to prevent this kind of tracking — a feature, not a bug, and one Alfr3d isn't going to fight.
         - "Re-entry: not without new hardware that solves identity a different way. It isn't on the roadmap absent that."
     - id: transition-learning
-      eyebrow: STOPPED · SA-12
+      eyebrow: RESTARTED, NARROWER · SA-12
       title: Predicting what happens next
       lines:
         - "The plan: move from noticing what's unusual today to actually anticipating what happens next — conditional patterns mined from your own household's history, not a model trained on anyone else's."
-        - "Why it's stopped — we first thought it was only a matter of waiting for history. We checked again on 2026-10-31 with about two months of real events, around 15,000 of them structured, and the volume is no longer the problem. The pairs that stand out statistically are one thing's own lifecycle, like a track starting and then stopping, or the same person messaging and then calling. The sequences a household actually cares about, like arriving and then lights or music, or a routine and then a device, have no signal or nothing producing the events. Any window or threshold we picked now would be invented, and a prediction built on invented numbers is just a guess with a confident face."
-        - "Re-entry: when device events show up on at least three weeks of ordinary days across at least three devices, or a scheduled routine starts controlling a device, or the household regularly uses another controllable thing at a set time. Until one of those happens there is nothing new to measure."
+        - "What stopped — on 2026-10-31, with about two months of events, the statistically strong pairs were one thing's own lifecycle, like a track starting and then stopping. The sequences a household cares about, like arriving and then lights or music, had no signal or nothing producing the events."
+        - "What restarted, on December 27: a smaller question. Will someone at home change this switch within the next hour? Replayed over 35 days of one household's history, it made 49 predictions and 41 came true. They cover only 23 evenings, because three lamps go off together, and every one was a switch going off. It is one habit, well predicted."
+        - "What's still stopped: learning that one event leads to another."
+        - "Re-entry for sequences: when device events show up on at least three weeks of ordinary days across at least three devices, or a scheduled routine starts controlling a device, or the household regularly uses another controllable thing at a set time. Routines gained the ability to switch Home Assistant devices in December, so the second condition may soon be met. We haven't re-run the check."
     - id: acted-on
       eyebrow: STOPPED · LEARNING FROM OUTCOMES
       title: Guessing whether you acted on a card
       lines:
         - "The plan: work out for ourselves whether a card was useful by watching what happened afterwards. A card says the heater is on in an empty house, the heater goes off, so it was useful."
         - "Why it's stopped — we checked eight weeks of real production history on 2026-11-14 and there is almost nothing to link. The one card about an empty house with something left on fired once. The 190 times Alfr3d flagged a broken routine, every subject was a phone, gateway or console, and none of them is something a person could switch off from Alfr3d. Ten leave-by cards were followed by someone leaving zero times. The music card matched 2 of 33 and was confounded anyway, because the card is built from that same playback. Rather than invent a link, we built none."
-        - "Re-entry: when the empty-house card has fired about ten times, or the command log holds eight weeks of history (around the end of December 2026), or a card exists whose subject is a device you can control. The honest route is the explicit one: telling Alfr3d got it, dismiss or not useful on a card, which is already in progress."
+        - "Re-entry: when the empty-house card has fired about ten times, or the command log holds eight weeks of history (around the end of December 2026), or a card exists whose subject is a device you can control. The end-of-December date has arrived and we haven't re-run the check yet. The honest route is the explicit one, and it has shipped: you can tell Alfr3d got it, dismiss or not useful on a card."
+    - id: interruption
+      eyebrow: WAITING · LEARNING FROM ANSWERS
+      title: Learning when to speak up
+      lines:
+        - "The plan: use your answers to learn which cards are worth showing at which time of day."
+        - "Why it's waiting — the design is written and nothing is built. We set the bar at 300 card views and 30 explicit answers. At the last count, on 2026-11-20, there were 125 views and 5 answers. A model trained on five answers would be guessing."
+        - "Re-entry: when the counts get there, with at least two kinds of card answered five times or more."
+    - id: teach-me
+      eyebrow: NOT BUILT YET · TEACH ME
+      title: Correcting what it has learned
+      lines:
+        - "The plan: see everything Alfr3d believes about your household, fix what's wrong and wipe what you don't want kept."
+        - "Where it stands: the owner can read what Alfr3d believes, with the evidence behind it, through the API. There is no screen for it, and no button to correct or reset a belief."
+        - "Why it's listed here: we used to state on this page that learned state is inspectable and resettable. Half of that wasn't true yet."
     - id: all-files-access
       eyebrow: REJECTED · ALFR3D DECK
       title: Access to every file on your phone
@@ -460,10 +490,9 @@ honesty:
       title: What governs everything that does ship
       lines:
         - No fabricated data. If a card can't be computed from something real, it doesn't render — silence over a fake reading, always.
-        - Nothing here actuates anything. Every card in the situational-awareness engine is informational. None of it flips a switch on its own.
-        - Learned state is inspectable and resettable. A system that learns about your household has to be one you can correct or wipe, not a black box.
+        - No card acts on its own. Most are purely informational. A recommendation card can offer to switch something, and nothing moves until you tap accept. Routines you set up yourself do run on schedule.
         - Observation, never concern. Cards note that something's unusual — they don't ask if you're alright. That's a promise this product can't keep, so it doesn't make it.
-        - Household-local, always. No cross-household aggregation, no upload, no training on your data. What Alfr3d learns about your house stays on your Kit.
+        - What it learns stays home. No cross-household aggregation, no training on your data, nothing sent to us. The learned history lives on your own hardware. Some features do call outside services, and the privacy policy lists them.
 
 timeline:
   meta:

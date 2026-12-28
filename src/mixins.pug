@@ -85,7 +85,8 @@ mixin introHero(item, accent, asH1)
                 p.pt-2
                   a(href=item.cta.href, class=`btn-glow accent-${accent}`)= item.cta.text
 
-//- `flat` drops the horizontal heading parallax. On long pages the last
+//- `flat` is for long text pages: body copy spans the card, and there is no
+//- horizontal heading parallax. On long pages the last
 //- sections sit at the page bottom, where scroll runs out before the slide
 //- settles, leaving their headings stranded off the right edge.
 mixin section(item, defaultAccent, flat)
@@ -115,7 +116,7 @@ mixin section(item, defaultAccent, flat)
 
           - var mediaSide = item.right ? 'justify-start' : 'justify-end'
           - var textSide = item.right ? 'justify-end' : 'justify-start'
-          - var textWidth = item.wide ? 'max-w-2xl' : 'max-w-md'
+          - var textWidth = flat ? 'w-full' : item.wide ? 'max-w-2xl' : 'max-w-md'
 
           if item.img
             .w-full.mt-12.flex.flex-col(class=`gap-8 md:items-start md:flex-row ${item.right ? 'md:flex-row-reverse' : ''}`)
