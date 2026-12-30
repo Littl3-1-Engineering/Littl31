@@ -12230,6 +12230,7 @@ return Snap;
 
 var _snapsvg = _interopRequireDefault(require("snapsvg"));
 function _interopRequireDefault(e) { return e && e.__esModule ? e : { "default": e }; }
+function _callSpread(a, e, l) { return a.apply(e, l); }
 function _toConsumableArray(r) { var a = _iterableToArray(r); return a === r ? _arrayLikeToArray(r) : a || _unsupportedIterableToArray(r) || _nonIterableSpread(); }
 function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
 function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
@@ -12830,7 +12831,7 @@ function runLogoAnimation() {
   // ——————————————————————————————————————————————————
   // LOGO GROUP
   // ——————————————————————————————————————————————————
-  var ldg = logo.group.apply(logo, _toConsumableArray(Object.keys(ls).map(function (k) {
+  var ldg = _callSpread(logo.group, logo, _toConsumableArray(Object.keys(ls).map(function (k) {
     return ls[k];
   }))).attr({
     mask: l_mask
